@@ -1,0 +1,19 @@
+# Ignore environment files
+.env
+
+# Ignore node modules (anywhere in the project)
+**/node_modules/
+
+# Ignore Expo files
+**/.expo/
+**/.expo-shared/
+
+# Ignore build and distribution directories
+**/ios/
+**/android/
+**/dist/
+**/build/
+**/coverage/
+
+# Ignore OS files
+**/.DS_Store
