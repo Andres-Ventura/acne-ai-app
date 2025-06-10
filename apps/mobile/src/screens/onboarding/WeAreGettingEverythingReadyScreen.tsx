@@ -1,14 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
   SafeAreaView,
   StatusBar,
   Image,
+  ScrollView,
+  Animated,
+  TouchableOpacity,
 } from 'react-native';
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
 
 interface Option {
   title: string,
@@ -20,17 +24,20 @@ const StyledView = styled(View);
 const StyledText = styled(Text);
 const StyledSafeAreaView = styled(SafeAreaView);
 const StyledImage = styled(Image);
+const StyledScrollView = styled(ScrollView);
+const StyledTouchableOpacity = styled(TouchableOpacity);
 
 const WeAreGettingEverythingReadyScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
+  const progressAnim = useRef(new Animated.Value(0)).current;
 
   const steps = [
     t('features.gettingReady.progress.customizingAcneAI'),
     t('features.gettingReady.progress.findingTheBestProducts'),
     t('features.gettingReady.progress.creatingRoutine'),
-    t('features.gettingReady.progress.gettingReady')
+    t('features.gettingReady.progress.ready')
   ];
 
   const options: Option[] = [
@@ -56,84 +63,137 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
     }
   ];
 
+  const handleContinue = () => {
+    if (currentStep >= 4) {
+      navigation.navigate('CongratulationCustomPlanReady' as never);
+    }
+  };
+  
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentStep(prev => {
         if (prev < 4) {
-          return prev + 1;
+          const newStep = prev + 1;
+          // Animate progress bar with smooth transition
+          Animated.timing(progressAnim, {
+            toValue: (newStep / 4) * 100,
+            duration: 800,
+            useNativeDriver: false,
+          }).start();
+          return newStep;
         } else {
-          // Navigate to next screen after completion
-          setTimeout(() => {
-            navigation.navigate('CongratulationCustomPlanReady' as never);
-          }, 1000);
+          // Navigate to next screen after completio
           return prev;
         }
       });
     }, 1500); // Progress every 1.5 seconds
 
     return () => clearInterval(interval);
-  }, [navigation]);
+  }, [navigation, progressAnim]);
 
   return (
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
 
-      <StyledView className="flex-1 justify-center items-center px-6">
-        {/* Character Mascot */}
-        <StyledView className="mb-8">
-          <StyledImage 
-            source={require('../../assets/main-character.png')}
-            className="w-24 h-24"
-            resizeMode="contain"
-          />
-        </StyledView>
-
-        {/* Title */}
-        <StyledText className="text-3xl font-bold text-black mb-12 text-center">
-          {t('features.gettingReady.title')}
-        </StyledText>
-        
-        {/* Progress Bar */}
-        <StyledView className="w-full h-3 bg-gray-200 rounded-full mb-8 overflow-hidden">
-          <StyledView 
-            className="h-3 rounded-full bg-[#5CBCBB]"
-            style={{
-              width: `${(currentStep / 4) * 100}%`
-            }}
-          />
-        </StyledView>
-
-        {/* Current Step Text */}
-        <StyledText className="text-lg font-semibold text-gray-700 mb-12 text-center">
-          {currentStep < steps.length ? steps[currentStep] : steps[steps.length - 1]}
-        </StyledText>
-
-        {/* Feature Cards */}
-        <StyledView className="w-full space-y-4">
-          {options.map((option: Option, index: number) => (
-            <StyledView
-              key={index}
-              className="w-full bg-white rounded-2xl p-4 border border-gray-200 flex-row items-center"
-            >
-              <StyledView className="flex-1 mr-4">
-                <StyledText className="text-lg font-bold text-black mb-1">
-                  {option.title}
-                </StyledText>
-                <StyledText className="text-sm text-gray-500">
-                  {option.subtitle}
-                </StyledText>
-              </StyledView>
-              
-              {/* Checkmark */}
-              <StyledView className={`w-12 h-12 rounded-full justify-center items-center ${
-                option.completed ? 'bg-[#5CBCBB]' : 'bg-gray-200'
-              }`}>
-                {option.completed && (
-                  <StyledText className="text-white text-xl font-bold">✓</StyledText>
-                )}
-              </StyledView>
+      <StyledView className="flex-1 px-6 pt-4">
+        <StyledScrollView 
+          className="flex-1"
+          contentContainerStyle={{ 
+            paddingBottom: 20
+          }}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Top Section */}
+          <StyledView className="w-full items-center">
+            {/* Character Mascot */}
+            <StyledView className="mb-4">
+              <StyledImage 
+                source={require('../../assets/main-character.png')}
+                className="w-20 h-20"
+                resizeMode="contain"
+              />
             </StyledView>
-          ))}
+
+            {/* Title */}
+            <StyledText className="text-2xl font-bold text-black mb-8 text-center">
+              {t('features.gettingReady.title')}
+            </StyledText>
+            
+            {/* Progress Bar */}
+            <StyledView className="w-full h-3 bg-gray-200 rounded-full mb-6 overflow-hidden">
+              <Animated.View
+                style={{
+                  width: progressAnim.interpolate({
+                    inputRange: [0, 100],
+                    outputRange: ['0%', '100%'],
+                  }),
+                  height: '100%',
+                }}
+              >
+                <LinearGradient
+                  colors={['#00F0D0', '#8A5CF6']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={{ 
+                    width: '100%', 
+                    height: '100%',
+                    borderRadius: 6
+                  }}
+                />
+              </Animated.View>
+            </StyledView>
+
+            {/* Current Step Text */}
+            <StyledText className="text-base font-semibold text-gray-700 mb-8 text-center">
+              {currentStep < steps.length ? steps[currentStep] : steps[steps.length - 1]}
+            </StyledText>
+          </StyledView>
+
+          {/* Feature Cards */}
+          <StyledView className="w-full">
+            {options.map((option: Option, index: number) => (
+              <StyledView
+                key={index}
+                className="w-full bg-white rounded-xl p-3 border border-gray-200 flex-row items-center mb-3"
+              >
+                <StyledView className="flex-1 mr-3">
+                  <StyledText className="text-base font-bold text-black mb-1">
+                    {option.title}
+                  </StyledText>
+                  <StyledText className="text-xs text-gray-500 leading-4">
+                    {option.subtitle}
+                  </StyledText>
+                </StyledView>
+                
+                {/* Checkmark */}
+                <StyledView className={`w-10 h-10 rounded-full justify-center items-center ${
+                  option.completed ? 'bg-[#5CBCBB]' : 'bg-gray-200'
+                }`}>
+                  {option.completed && (
+                    <StyledText className="text-white text-lg font-bold">✓</StyledText>
+                  )}
+                </StyledView>
+              </StyledView>
+            ))}
+          </StyledView>
+        </StyledScrollView>
+
+        {/* Fixed Continue Button */}
+        <StyledView className="pb-8 pt-4">
+          <StyledTouchableOpacity
+            onPress={handleContinue}
+            disabled={currentStep < 4}
+            className={`w-full h-12 rounded-xl justify-center items-center ${
+              currentStep >= 4 ? 'bg-[#5CBCBB]' : 'bg-gray-300'
+            }`}
+          >
+            <StyledText className={`font-semibold text-base ${
+              currentStep >= 4 ? 'text-white' : 'text-gray-500'
+            }`}>
+              {t('features.gettingReady.continue')}
+            </StyledText>
+          </StyledTouchableOpacity>
         </StyledView>
       </StyledView>
     </StyledSafeAreaView>

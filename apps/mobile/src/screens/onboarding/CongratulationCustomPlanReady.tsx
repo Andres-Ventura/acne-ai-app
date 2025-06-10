@@ -23,7 +23,7 @@ const CongratulationCustomPlanReadyScreen: React.FC = () => {
 
   const handleContinue = () => {
     console.log('Continue to trial');
-    navigation.navigate('WeWantYouToTryAcenAIForFree' as never);
+    navigation.navigate('WeWantYouToTryAcneAIForFree' as never);
   };
 
   const handleBack = () => {
@@ -71,74 +71,73 @@ const CongratulationCustomPlanReadyScreen: React.FC = () => {
       </StyledView>
       
       {/* Main Content */}
-      <StyledView className="flex-1 px-6">
+      <StyledView className="flex-1 px-6 pt-6">
         {/* Title */}
         <StyledText className="text-3xl font-bold text-black mb-6 text-center">
           {t('features.planReady.title')}
         </StyledText>
         
         {/* Results Timeline */}
-        <StyledView className="items-center mb-12">
+        <StyledView className="items-center mb-6">
           <StyledText className="text-lg text-gray-700 mb-3">
             {t('features.planReady.subtitle')}
           </StyledText>
-          <StyledView className="bg-white border-2 border-gray-300 rounded-full px-6"
->
-            <StyledText className="text-lg font-bold text-black">
+          <StyledView className="bg-white border-2 border-gray-300 rounded-full px-5 py-2">
+            <StyledText className="text-base font-semibold text-black">
               2 {t('features.planReady.weeks')}
             </StyledText>
           </StyledView>
         </StyledView>
         
         {/* Feature Cards Grid */}
-        <StyledView className="flex-1 mb-4">
-          <StyledView className="flex-row space-x-3 mb-4">
+        <StyledView className="flex-1 justify-center">
+          <StyledView className="flex-row space-x-2 mb-3">
             {/* Products Card */}
-            <StyledView className="flex-1 bg-white rounded-3xl p-6 border-2 border-gray-200 items-center justify-center">
-              <StyledText className="text-lg font-bold text-black mb-4">
+            <StyledView className="flex-1 bg-white rounded-2xl p-4 border-2 border-gray-200 items-center justify-center min-h-[100px]">
+              <StyledText className="text-base font-semibold text-black mb-2">
                 {featureCards[0].title}
               </StyledText>
               <StyledImage 
                 source={featureCards[0].icon}
-                className="w-16 h-16"
+                className="w-12 h-12"
                 resizeMode="contain"
               />
             </StyledView>
             
             {/* Routine Card */}
-            <StyledView className="flex-1 bg-white rounded-3xl p-6 border-2 border-gray-200 items-center justify-center">
-              <StyledText className="text-lg font-bold text-black mb-4">
+            <StyledView className="flex-1 bg-white rounded-2xl p-4 border-2 border-gray-200 items-center justify-center min-h-[100px]">
+              <StyledText className="text-base font-semibold text-black mb-2">
                 {featureCards[1].title}
               </StyledText>
               <StyledImage 
                 source={featureCards[1].icon}
-                className="w-16 h-16"
+                className="w-12 h-12"
                 resizeMode="contain"
               />
             </StyledView>
           </StyledView>
           
-          <StyledView className="flex-row space-x-3">
+          <StyledView className="flex-row space-x-2">
             {/* Skin Health Card */}
-            <StyledView className="flex-1 bg-white rounded-3xl p-6 border-2 border-gray-200 items-center justify-center">
-              <StyledText className="text-lg font-bold text-black mb-4">
+            <StyledView className="flex-1 bg-white rounded-2xl p-4 border-2 border-gray-200 items-center justify-center min-h-[100px]">
+              <StyledText className="text-base font-semibold text-black mb-2">
                 {featureCards[2].title}
               </StyledText>
               <StyledImage 
                 source={featureCards[2].icon}
-                className="w-16 h-16"
+                className="w-12 h-12"
                 resizeMode="contain"
               />
             </StyledView>
             
             {/* Predictions Card */}
-            <StyledView className="flex-1 bg-white rounded-3xl p-6 border-2 border-gray-200 items-center justify-center">
-              <StyledText className="text-lg font-bold text-black mb-4">
+            <StyledView className="flex-1 bg-white rounded-2xl p-4 border-2 border-gray-200 items-center justify-center min-h-[100px]">
+              <StyledText className="text-base font-semibold text-black mb-2">
                 {featureCards[3].title}
               </StyledText>
               <StyledImage 
                 source={featureCards[3].icon}
-                className="w-16 h-16"
+                className="w-12 h-12"
                 resizeMode="contain"
               />
             </StyledView>
@@ -147,12 +146,12 @@ const CongratulationCustomPlanReadyScreen: React.FC = () => {
       </StyledView>
       
       {/* Bottom Continue Button */}
-      <StyledView className="px-6 pb-8">
+      <StyledView className="px-6 pb-8 pt-4">
         <StyledTouchableOpacity
           onPress={handleContinue}
-          className="w-full h-16 bg-[#5CBCBB] rounded-2xl justify-center items-center"
+          className="w-full h-12 bg-[#5CBCBB] rounded-xl justify-center items-center"
         >
-          <StyledText className="text-white font-bold text-lg">
+          <StyledText className="text-white font-semibold text-base">
             {t('features.planReady.continue')}
           </StyledText>
         </StyledTouchableOpacity>

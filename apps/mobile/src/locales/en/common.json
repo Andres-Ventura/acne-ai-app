@@ -171,7 +171,7 @@
         "customizingAcneAI": "Customizing your acne plan...",
         "findingTheBestProducts": "Finding the best products for you...",
         "creatingRoutine": "Creating your routine...",
-        "gettingReady": "Getting everything ready for you..."
+        "ready": "Getting everything ready for you..."
       },
       "planPoints": {
         "detailedAnalysis": "Detailed Analysis",
@@ -182,7 +182,8 @@
         "poorVisibilitySubtitle": "Advanced detection to treat special areas",
         "skinHealth": "Skin Health",
         "skinHealthSubtitle": "Redness, inflammation & irritation prediction "
-      }
+      },
+      "continue": "CONTINUE"
     },
     "planReady": {
       "title": "Congratulations\n Your Custom Plan is Ready",
@@ -193,12 +194,14 @@
   },
   "trial": {
     "tryFree": {
-      "title": "We Want You To Try AcneAI For Free",
-      "subtitle": "Placeholder content for free trial offer"
+      "title": "We want you to try acne ai for free",
+      "noPaymentDue": "No payment due now",
+      "continue": "CONTINUE",
+      "priceNote": "Just $59.99 per year ($4.99/mo)",
+      "restore": "Restore"
     },
     "trialReminder": {
-      "title": "Will Send Reminder When Trial Ends",
-      "subtitle": "Placeholder content for trial reminder"
+      "title": "We will send you a reminder when your trial ends"
     },
     "startTrial": {
       "title": "Start Your Three Day Free Trial",

@@ -26,7 +26,7 @@ import SkinAnalysisScreen from '@/screens/onboarding/SkinAnalysisScreen';
 import TakeASelfieScreen from '@/screens/onboarding/TakeASelfieScreen';
 import WeAreGettingEverythingReadyScreen from '@/screens/onboarding/WeAreGettingEverythingReadyScreen';
 import CongratulationCustomPlanReadyScreen from '@/screens/onboarding/CongratulationCustomPlanReady';
-import WeWantYouToTryAcenAIForFreeScreen from '@/screens/onboarding/WeWantYouToTryAcenAIForFreeScreen';
+import WeWantYouToTryAcneAIForFreeScreen from '@/screens/onboarding/WeWantYouToTryAcneAIForFreeScreen';
 import WillSendReminderWhenTrialEndsScreen from '@/screens/onboarding/WillSendReminderWhenTrialEndsScreen';
 import StartYourThreeDayFreeTrialScreen from '@/screens/onboarding/StartYourThreeDayFreeTrialScreen';
 import UnlockAcneAIToReachYourGoalsFasterScreen from '@/screens/onboarding/UnlockAcneAIToReachYourGoalsFasterScreen';
@@ -34,7 +34,6 @@ import WinExclusiveOffersScreen from '@/screens/onboarding/WinExclusiveOffersScr
 import OneTimeOfferScreen from '@/screens/onboarding/OneTimeOfferScreen';
 import CreateAnAccountScreen from '@/screens/onboarding/CreateAnAccountScreen';
 import DashboardScreen from '@/screens/DashboardScreen';
-
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -67,7 +66,7 @@ export default function App() {
         <Stack.Screen name="TakeASelfie" component={TakeASelfieScreen} />
         <Stack.Screen name="WeAreGettingEverythingReady" component={WeAreGettingEverythingReadyScreen} />
         <Stack.Screen name="CongratulationCustomPlanReady" component={CongratulationCustomPlanReadyScreen} />
-        <Stack.Screen name="WeWantYouToTryAcenAIForFree" component={WeWantYouToTryAcenAIForFreeScreen} />
+        <Stack.Screen name="WeWantYouToTryAcneAIForFree" component={WeWantYouToTryAcneAIForFreeScreen} />
         <Stack.Screen name="WillSendReminderWhenTrialEnds" component={WillSendReminderWhenTrialEndsScreen} />
         <Stack.Screen name="StartYourThreeDayFreeTrial" component={StartYourThreeDayFreeTrialScreen} />
         <Stack.Screen name="UnlockAcneAIToReachYourGoalsFaster" component={UnlockAcneAIToReachYourGoalsFasterScreen} />

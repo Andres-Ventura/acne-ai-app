@@ -8,14 +8,17 @@ import {
 } from 'react-native';
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
 const StyledTouchableOpacity = styled(TouchableOpacity);
 const StyledSafeAreaView = styled(SafeAreaView);
 
+
 const WillSendReminderWhenTrialEndsScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleContinue = () => {
 
@@ -29,10 +32,10 @@ const WillSendReminderWhenTrialEndsScreen: React.FC = () => {
       
       <StyledView className="flex-1 justify-center items-center px-6">
         <StyledText className="text-2xl font-bold text-gray-800 mb-4 text-center">
-          Will Send Reminder When Trial Ends
+          {t('trial.trialReminder.title')}
         </StyledText>
         <StyledText className="text-base text-gray-600 text-center mb-8">
-          Placeholder content for will send reminder when trial ends information
+          {t('trial.trialReminder.subtitle')}
         </StyledText>
         
         <StyledTouchableOpacity
