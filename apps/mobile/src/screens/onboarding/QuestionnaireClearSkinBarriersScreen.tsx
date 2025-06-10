@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import QuestionnaireScreen from './QuestionnaireScreen';
 
 const QuestionnaireClearSkinBarriersScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleContinue = (selectedBarrier: string) => {
     // TODO: Save barrier to state/storage and navigate to clearer skin faster screen
@@ -14,12 +16,13 @@ const QuestionnaireClearSkinBarriersScreen: React.FC = () => {
   return (
     <QuestionnaireScreen
       progress={9/12}
-      question="Whats stopping you from having clear skin?"
+      question={t('questionnaire.clearSkinBarriers.question')}
       options={[
-        "Lack of consistency", 
-        "Unhealthy eating habits", 
-        "Lack of support", 
-        "Lack of a skincare routine"
+        { text: t('questionnaire.clearSkinBarriers.timeConstraints') },
+        { text: t('questionnaire.clearSkinBarriers.confusingInfo') },
+        { text: t('questionnaire.clearSkinBarriers.productCost') },
+        { text: t('questionnaire.clearSkinBarriers.lackOfMotivation') },
+        { text: t('questionnaire.clearSkinBarriers.other') }
       ]}
       onContinue={handleContinue}
     />

@@ -1,0 +1,41 @@
+{
+  "dashboard": {
+    "title": "仪表板",
+    "subtitle": "仪表板信息的占位符内容",
+    "continue": "继续"
+  },
+  "language": {
+    "english": "英语",
+    "spanish": "西班牙语", 
+    "chinese": "中文",
+    "hindi": "印地语",
+    "arabic": "阿拉伯语"
+  },
+  "onboarding": {
+    "welcomeText1": "免费、有趣且",
+    "welcomeText2": "有效的方式获得",
+    "welcomeText3": "护肤帮助",
+    "getStarted": "开始",
+    "signIn": "我已有账户",
+    "charactersPlaceholder": "入门角色\n插图占位符"
+  },
+  "questionnaire": {
+    "continue": "继续",
+    "gender": {
+      "question": "您的性别是什么？",
+      "male": "男性",
+      "female": "女性",
+      "other": "其他"
+    }
+  },
+  "results": {
+    "acneLongTerm": {
+      "title": "痤疮长期效果",
+      "subtitle": "长期效果信息的占位符内容"
+    }
+  },
+  "common": {
+    "continue": "继续",
+    "back": "←"
+  }
+} 

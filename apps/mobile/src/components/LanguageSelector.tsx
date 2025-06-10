@@ -1,111 +1,87 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
-  Modal,
-  FlatList,
-  SafeAreaView,
 } from 'react-native';
 import { styled } from 'nativewind';
+import { useTranslation } from 'react-i18next';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
 const StyledTouchableOpacity = styled(TouchableOpacity);
-const StyledSafeAreaView = styled(SafeAreaView);
 
 const languages = [
-  { code: 'EN', name: 'English', flag: '🇺🇸' },
-  { code: 'ES', name: 'Español', flag: '🇪🇸' },
-  { code: 'ZH', name: '中文', flag: '🇨🇳' },
-  { code: 'HI', name: 'हिंदी', flag: '🇮🇳' },
-  { code: 'AR', name: 'العربية', flag: '🇸🇦' },
+  { code: 'EN', langCode: 'en', flag: '🇺🇸' },
+  { code: 'ES', langCode: 'es', flag: '🇪🇸' },
+  { code: 'ZH', langCode: 'zh', flag: '🇨🇳' },
+  { code: 'HI', langCode: 'hi', flag: '🇮🇳' },
+  { code: 'AR', langCode: 'ar', flag: '🇸🇦' },
 ];
 
 const LanguageSelector: React.FC = () => {
+  const { i18n } = useTranslation();
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
-  const [modalVisible, setModalVisible] = useState(false);
+  const [dropdownVisible, setDropdownVisible] = useState(false);
 
-  const handleLanguageSelect = (language: any) => {
+  // Sync selectedLanguage with current i18n language
+  useEffect(() => {
+    const currentLang = languages.find(lang => lang.langCode === i18n.language) || languages[0];
+    setSelectedLanguage(currentLang);
+  }, [i18n.language]);
+
+  const handleSelect = (language: any) => {
     setSelectedLanguage(language);
-    setModalVisible(false);
+    setDropdownVisible(false);
+    // Change the app language globally
+    i18n.changeLanguage(language.langCode);
   };
-
-  const renderItem = ({ item }: { item: any }) => {
-    const isSelected = selectedLanguage.code === item.code;
-
-    return (
-      <StyledTouchableOpacity
-        onPress={() => handleLanguageSelect(item)}
-        className={`flex-row items-center p-3 rounded-lg mb-2 ${isSelected
-            ? 'bg-primary-light-teal border border-primary-hover-teal'
-            : 'bg-white border border-neutral-light-gray'
-          }`}
-      >
-        <StyledText className="text-xl mr-3">{item.flag}</StyledText>
-        <StyledView className="flex-1">
-          <StyledText className="text-base font-medium text-neutral-dark-gray">
-            {item.name}
-          </StyledText>
-          <StyledText className="text-sm text-gray-500">{item.code}</StyledText>
-        </StyledView>
-        {isSelected && (
-          <StyledText className="text-primary-teal text-lg">✓</StyledText>
-        )}
-      </StyledTouchableOpacity>
-    );
-  };
-
 
   return (
-    <StyledView>
-      {/* Selector button - Pill-shaped with light gray background */}
+    <StyledView className="relative z-50">
+      {/* Language button */}
       <StyledTouchableOpacity
-        onPress={() => setModalVisible(true)}
+        onPress={() => setDropdownVisible((prev) => !prev)}
         className="flex-row items-center bg-white px-3 py-1 rounded-full"
         style={{
           borderWidth: 2.5,
           borderColor: '#E5E7EB',
-          borderStyle: 'solid',
+          width: 80,
         }}
       >
         <StyledText className="text-base mr-2">{selectedLanguage.flag}</StyledText>
-        <StyledText className="text-[18px] font-bold">
-          {selectedLanguage.code}
-        </StyledText>
+        <StyledText className="text-[18px] font-bold">{selectedLanguage.code}</StyledText>
       </StyledTouchableOpacity>
 
-      {/* Modal without styled() */}
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => setModalVisible(false)}
-      >
-        <StyledSafeAreaView className="flex-1 justify-center items-center bg-black bg-opacity-50">
-          <StyledView className="bg-white rounded-custom p-6 w-80 max-h-96">
-            <StyledText className="text-lg font-bold text-center mb-4 text-neutral-dark-gray">
-              Select Language
-            </StyledText>
+      {/* Dropdown */}
+      {dropdownVisible && (
+        <StyledView
+          className="absolute top-12 bg-white rounded-xl border border-neutral-light-gray shadow-lg"
+          style={{
+            width: 80,
+          }}
+        >
+          {languages.map((lang) => {
+            const isSelected = selectedLanguage.code === lang.code;
+            return (
+              <StyledTouchableOpacity
+                key={lang.code}
+                onPress={() => handleSelect(lang)}
+                className={`flex-row items-center px-3 py-2 ${isSelected
+                  ? 'bg-primary-light-teal border border-primary-hover-teal rounded-md'
+                  : ''
+                  }`}
+              >
+                <StyledText className="text-lg mr-2">{lang.flag}</StyledText>
+                <StyledText className="text-sm font-bold text-neutral-dark-gray">
+                  {lang.code}
+                </StyledText>
 
-            <FlatList
-              data={languages}
-              keyExtractor={(item) => item.code}
-              renderItem={renderItem}
-              contentContainerStyle={{ paddingBottom: 8 }}
-            />
-
-            <StyledTouchableOpacity
-              onPress={() => setModalVisible(false)}
-              className="mt-4 bg-neutral-light-gray py-3 rounded-lg"
-            >
-              <StyledText className="text-center text-neutral-dark-gray font-medium">
-                Cancel
-              </StyledText>
-            </StyledTouchableOpacity>
-          </StyledView>
-        </StyledSafeAreaView>
-      </Modal>
+              </StyledTouchableOpacity>
+            );
+          })}
+        </StyledView>
+      )}
     </StyledView>
   );
 };

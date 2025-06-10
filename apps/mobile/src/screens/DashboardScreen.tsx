@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -16,6 +17,7 @@ const StyledSafeAreaView = styled(SafeAreaView);
 
 const DashboardScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleContinue = () => {
 
@@ -29,10 +31,10 @@ const DashboardScreen: React.FC = () => {
       
       <StyledView className="flex-1 justify-center items-center px-6">
         <StyledText className="text-2xl font-bold text-gray-800 mb-4 text-center">
-          Dashboard
+          {t('dashboard.title')}
         </StyledText>
         <StyledText className="text-base text-gray-600 text-center mb-8">
-          Placeholder content for dashboard information
+          {t('dashboard.subtitle')}
         </StyledText>
         
         <StyledTouchableOpacity
@@ -44,7 +46,7 @@ const DashboardScreen: React.FC = () => {
           }}
         >
           <StyledText className="text-white font-bold text-[15px]">
-            CONTINUE
+            {t('dashboard.continue')}
           </StyledText>
         </StyledTouchableOpacity>
       </StyledView>

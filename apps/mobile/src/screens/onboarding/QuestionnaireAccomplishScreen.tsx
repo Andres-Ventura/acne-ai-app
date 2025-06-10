@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import QuestionnaireScreen from './QuestionnaireScreen';
 
 const QuestionnaireAccomplishScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleContinue = (selectedGoal: string) => {
     // TODO: Save goal to state/storage and navigate to final screen or dashboard
@@ -13,13 +15,13 @@ const QuestionnaireAccomplishScreen: React.FC = () => {
 
   return (
     <QuestionnaireScreen
-      progress={12/12}
-      question="What would you like to accomplish"
+      progress={12 / 12}
+      question={t('questionnaire.accomplish.question')}
       options={[
-        "Stay motivated and consistent", 
-        "Feel better about my skin", 
-        "Look healthier", 
-        "Boost my energy and mood"
+        { text: t('questionnaire.accomplish.stayMotivated') },
+        { text: t('questionnaire.accomplish.feelBetter') },
+        { text: t('questionnaire.accomplish.lookHealther') },
+        { text: t('questionnaire.accomplish.boostEnergy') }
       ]}
       onContinue={handleContinue}
     />

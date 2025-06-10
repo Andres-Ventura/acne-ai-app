@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import LanguageSelector from '../../components/LanguageSelector';
 import { Image } from 'react-native';
 
@@ -20,6 +21,7 @@ const StyledImage = styled(Image);
 
 const OnboardingScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleGetStarted = () => {
     navigation.navigate('QuestionnaireGender' as never);
@@ -54,29 +56,30 @@ const OnboardingScreen: React.FC = () => {
       <StyledView className="flex-1 justify-center items-center px-6">
 
         {/* Character Illustration */}
-        <StyledView className="mb-8 w-80 h-64 bg-primary-light-teal rounded-2xl justify-center items-center">
-          <StyledText className="text-6xl">🎨</StyledText>
-          <StyledText className="text-sm text-neutral-dark-gray mt-2 text-center">
-            Onboarding Characters{'\n'}Illustration Placeholder
-          </StyledText>
+        <StyledView className="mb-8 w-80 h-64 justify-center items-center">
+        <StyledImage 
+            source={require('../../assets/onboard-logo.png')} 
+            className="w-full h-full rounded-2xl" 
+            resizeMode="contain"
+          />
         </StyledView>
 
         {/* Welcome Text */}
         <StyledView className="mb-12">
           <StyledText className="text-[32px] font-bold inter-bold text-center text-neutral-dark-gray leading-10 mb-1">
-            The free, fun, and
+            {t('onboarding.welcomeText1')}
           </StyledText>
           <StyledText className="text-[32px] font-bold inter-bold text-center text-neutral-dark-gray leading-10 mb-1">
-            effective way to getting
+            {t('onboarding.welcomeText2')}
           </StyledText>
           <StyledText className="text-[32px] font-bold inter-bold text-center text-neutral-dark-gray leading-10">
-            skincare help
+            {t('onboarding.welcomeText3')}
           </StyledText>
         </StyledView>
 
         {/* Action Buttons */}
         <StyledView className="w-full max-w-sm space-y-4">
-          {/* Get Started Button with bottom border */}
+        {/* Get Started Button with bottom border */}
           <StyledTouchableOpacity
             onPress={handleGetStarted}
             className="w-full h-14 bg-[#1EAFAE] rounded-[14px] justify-center items-center"
@@ -91,7 +94,7 @@ const OnboardingScreen: React.FC = () => {
             }}
           >
             <StyledText className="text-white font-bold text-[15px]">
-              GET STARTED
+              {t('onboarding.getStarted')}
             </StyledText>
           </StyledTouchableOpacity>
 
@@ -105,7 +108,7 @@ const OnboardingScreen: React.FC = () => {
             }}
           >
             <StyledText className="text-[#1EAFAE] font-bold inter-bold text-[15px]">
-              I ALREADY HAVE AN ACCOUNT
+              {t('onboarding.signIn')}
             </StyledText>
           </StyledTouchableOpacity>
         </StyledView>

@@ -1,0 +1,230 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Placeholder content for dashboard information",
+    "continue": "CONTINUE"
+  },
+  "language": {
+    "english": "English",
+    "spanish": "Spanish", 
+    "chinese": "Chinese",
+    "hindi": "Hindi",
+    "arabic": "Arabic"
+  },
+  "onboarding": {
+    "welcomeText1": "The free, fun, and",
+    "welcomeText2": "effective way to getting",
+    "welcomeText3": "skincare help",
+    "getStarted": "GET STARTED",
+    "signIn": "I ALREADY HAVE AN ACCOUNT",
+    "charactersPlaceholder": "Onboarding Characters\nIllustration Placeholder"
+  },
+  "questionnaire": {
+    "continue": "CONTINUE",
+    "gender": {
+      "question": "What is your Gender?",
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
+    "age": {
+      "question": "What is your age?",
+      "under20": "Under 20",
+      "20+": "20+",
+      "30+": "30+",
+      "40+": "40+",
+      "50+": "50+"
+    },
+    "howHeard": {
+      "question": "How did you hear about us?",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "Tiktok",
+      "google": "Google",
+      "youtube": "Youtube"
+    },
+    "triedApps": {
+      "question": "Have you tried other skincare apps before?",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "skinConcerns": {
+      "question": "What are your main skin concerns?",
+      "notSure": "Not sure, I just want better skin",
+      "acne": "Acne",
+      "wrinklesFinelines": "Wrinkles & fine lines",
+      "dryflakyskin": "Dry & flaky skin",
+      "enlargedPores": "Enlarged pores"
+    },
+    "skinSensitivity": {
+      "question": "How sensitive is your skin?",
+      "verySensitive": "Very Sensitive",
+      "somewhat": "Somewhat Sensitive",
+      "notVery": "Not Very Sensitive",
+      "notSure": "Not Sure"
+    },
+    "sunExposure": {
+      "question": "How much sun exposure do you get daily?",
+      "minimal": "Rarely (0 to 1 hour a day)",
+      "moderate": "Sometimes (1 to 3 hours a day)",
+      "high": "Often (3+ hours a day)",
+      "varies": "Not sure"
+    },
+    "clearSkinBarriers": {
+      "question": "What's your biggest barrier to clear skin?",
+      "timeConstraints": "Time constraints",
+      "productCost": "Product cost",
+      "confusingInfo": "Confusing information",
+      "lackOfMotivation": "Lack of motivation",
+      "other": "Other"
+    },
+    "diet": {
+      "question": "Do you follow a specific diet?",
+      "classic": "Classic",
+      "pescatarian": "Pescatarian",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan"
+    },
+    "accomplish": {
+      "question": "What would you like to accomplish?",
+      "stayMotivated": "Stay motivated",
+      "feelBetter": "Feel better about my skin",
+      "lookHealther": "Look healthier",
+      "boostEnergy": "Boost my energy and mood"
+    }
+  },
+  "results": {
+    "acneLongTerm": {
+      "title": "acne ai creates\nlong-term results",
+      "chartSubtitle": "80% of Acne AI users maintain their results",
+      "chartInconsistent": "Inconsistent",
+      "chartResults": "results",
+      "month1": "Month",
+      "results": "Results",
+      "chartTealLine": "Acne AI results",
+      "button": "CONTINUE"
+    },
+    "acneClearerSkin": {
+      "title": "get clearer skin 10x as\nfast with acne ai",
+      "withoutLabel": "Without\nAcne AI",
+      "withLabel": "With\nAcne AI", 
+      "withoutValue": "20%",
+      "withValue": "2X",
+      "description": "Acne AI makes it easy and holds\nyou accountable."
+    },
+    "acneGreatPotential": {
+      "title": "you have great\npotential for clear skin",
+      "chartTitle": "Your skin transition",
+      "day3": "3 Days",
+      "day7": "7 Days", 
+      "day30": "30 Days",
+      "description": "Based on Acne AI's historical data, skin\nresults are usually delayed at first, but after a few weeks, you can reach your goal quickly!"
+    }
+  },
+  "features": {
+    "weHonorTrust": {
+      "title": "We honor your trust",
+      "subtitle": "Now lets go get you some clear skin",
+      "privacyTitle": "Your privacy and security matters",
+      "privacyDescription": "We make it our mission to ensure your personal information is secure",
+      "button": "CONTINUE"
+    },
+    "connectMyFitnessPal": {
+      "title": "Connect to MyFitnessPal",
+      "subtitle": "Sync your eating habits between acne ai and myfitnesspal to have the most accurate data",
+      "button": "CONTINUE",
+      "notNow": "NOT NOW"
+    },
+    "giveRating": {
+      "title": "Give Us A Rating",
+      "subtitle": "acne ai was made for clear skins",
+      "button": "CONTINUE"
+    },
+    "notifications": {
+      "title": "Clear acne starts with notifications",
+      "subtitle": "acne ai wants to send you notifications",
+      "dontAllow": "DONT ALLOW",
+      "allow": "ALLOW"
+    },
+    "referralCode": {
+      "title": "Do You Have A Referral Code?",
+      "subtitle": "You can skip this step",
+      "referralCode": "Referral Code",
+      "button": "CONTINUE"
+    },
+    "skinAnalysis": {
+      "title": "Skin Analysis",
+      "subtitle": "Take a selfie and acne ai will analyze your skin to help recommend some of the best products that work for you",
+      "selfieButton": "TAKE A SELFIE",
+      "existingImageButton": "UPLOAD EXISTING IMAGE"
+    },
+    "takeSelfie": {
+      "title": "Take A Selfie",
+      "subtitle": "This photo would be used to create a personalized routine",
+      "selfieButton": "TAKE A SELFIE",
+      "existingImageButton": "UPLOAD EXISTING IMAGE"
+    },
+    "gettingReady": {
+      "title": "We’re getting everything ready for you",
+      "subtitle": "Placeholder content for preparation",
+      "progress": {
+        "customizingAcneAI": "Customizing your acne plan...",
+        "findingTheBestProducts": "Finding the best products for you...",
+        "creatingRoutine": "Creating your routine...",
+        "gettingReady": "Getting everything ready for you..."
+      },
+      "planPoints": {
+        "detailedAnalysis": "Detailed Analysis",
+        "detailedAnalysisSubtitle": "Fine lines, wrinkles & textured skin",
+        "hydrationScore": "Hydration Score",
+        "hydrationScoreSubtitle": "Personalized moisture balance assessment ",
+        "poorVisibility": "Pore Visibility",
+        "poorVisibilitySubtitle": "Advanced detection to treat special areas",
+        "skinHealth": "Skin Health",
+        "skinHealthSubtitle": "Redness, inflammation & irritation prediction "
+      }
+    },
+    "planReady": {
+      "title": "Congratulations\n Your Custom Plan is Ready",
+      "subtitle": "See results in as little as",
+      "weeks": "weeks",
+      "continue": "CONTINUE"
+    }
+  },
+  "trial": {
+    "tryFree": {
+      "title": "We Want You To Try AcneAI For Free",
+      "subtitle": "Placeholder content for free trial offer"
+    },
+    "trialReminder": {
+      "title": "Will Send Reminder When Trial Ends",
+      "subtitle": "Placeholder content for trial reminder"
+    },
+    "startTrial": {
+      "title": "Start Your Three Day Free Trial",
+      "subtitle": "Placeholder content for trial start"
+    },
+    "unlockFeatures": {
+      "title": "Unlock AcneAI To Reach Your Goals Faster",
+      "subtitle": "Placeholder content for premium features"
+    },
+    "exclusiveOffers": {
+      "title": "Win Exclusive Offers",
+      "subtitle": "Placeholder content for exclusive offers"
+    },
+    "oneTimeOffer": {
+      "title": "One Time Offer",
+      "subtitle": "Placeholder content for special offer"
+    }
+  },
+  "account": {
+    "createAccount": {
+      "title": "Create An Account",
+      "subtitle": "Placeholder content for account creation"
+    }
+  },
+  "common": {
+    "continue": "CONTINUE",
+    "back": "←"
+  }
+} 

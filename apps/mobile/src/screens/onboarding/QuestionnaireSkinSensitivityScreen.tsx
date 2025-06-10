@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import QuestionnaireScreen from './QuestionnaireScreen';
 
 const QuestionnaireSkinSensitivityScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleContinue = (selectedSensitivity: string) => {
     // TODO: Save sensitivity to state/storage and navigate to sun exposure screen
@@ -14,8 +16,13 @@ const QuestionnaireSkinSensitivityScreen: React.FC = () => {
   return (
     <QuestionnaireScreen
       progress={7/12}
-      question="How sensitive is your skin?"
-      options={["Very sensitive", "Somewhat sensitive", "Not sensitive", "Not sure"]}
+      question={t('questionnaire.skinSensitivity.question')}
+      options={[
+        { text: t('questionnaire.skinSensitivity.verySensitive') },
+        { text: t('questionnaire.skinSensitivity.somewhat') },
+        { text: t('questionnaire.skinSensitivity.notVery') },
+        { text: t('questionnaire.skinSensitivity.notSure') }
+      ]}
       onContinue={handleContinue}
     />
   );

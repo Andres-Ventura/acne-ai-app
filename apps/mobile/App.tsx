@@ -2,6 +2,7 @@ import 'react-native-reanimated';
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import './src/lib/i18n'; // Initialize i18n
   import OnboardingScreen from './src/screens/onboarding/OnboardingScreen';  
   import QuestionnaireGenderScreen from './src/screens/onboarding/QuestionnaireGenderScreen';
   import QuestionnaireAgeScreen from './src/screens/onboarding/QuestionnaireAgeScreen';

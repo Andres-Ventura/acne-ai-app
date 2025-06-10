@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import QuestionnaireScreen from './QuestionnaireScreen';
 
 const QuestionnaireTriedAppsScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const handleContinue = (selectedAnswer: string) => {
     // TODO: Save answer to state/storage and navigate to long-term results screen
@@ -14,8 +16,11 @@ const QuestionnaireTriedAppsScreen: React.FC = () => {
   return (
     <QuestionnaireScreen
       progress={4/12}
-      question="Have you tried other acne care apps?"
-      options={["No", "Yes"]}
+      question={t('questionnaire.triedApps.question')}
+      options={[
+        { image: require('../../assets/onboarding/tried-other-apps/green_check_icon.png'), text: t('questionnaire.triedApps.yes') },
+        { image: require('../../assets/onboarding/tried-other-apps/red_x_icon.png'), text: t('questionnaire.triedApps.no') },
+      ]}
       onContinue={handleContinue}
     />
   );

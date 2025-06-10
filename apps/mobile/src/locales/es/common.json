@@ -1,0 +1,190 @@
+{
+  "dashboard": {
+    "title": "Panel de Control",
+    "subtitle": "Contenido de marcador de posición para información del panel",
+    "continue": "CONTINUAR"
+  },
+  "language": {
+    "english": "Inglés",
+    "spanish": "Español",
+    "chinese": "Chino",
+    "hindi": "Hindi",
+    "arabic": "Árabe"
+  },
+  "onboarding": {
+    "welcomeText1": "La forma gratuita, divertida y",
+    "welcomeText2": "efectiva de obtener",
+    "welcomeText3": "ayuda para el cuidado de la piel",
+    "getStarted": "COMENZAR",
+    "signIn": "YA TENGO UNA CUENTA",
+    "charactersPlaceholder": "Personajes de Incorporación\nMarcador de Posición de Ilustración"
+  },
+  "questionnaire": {
+    "continue": "CONTINUAR",
+    "gender": {
+      "question": "¿Cuál es tu género?",
+      "male": "Masculino",
+      "female": "Femenino",
+      "other": "Otro"
+    },
+    "age": {
+      "question": "¿Cuál es tu edad?",
+      "under20": "Menor de 20",
+      "20+": "20+",
+      "30+": "30+",
+      "40+": "40+",
+      "50+": "50+"
+    },
+    "howHeard": {
+      "question": "¿Cómo supiste de nosotros?",
+      "socialMedia": "Redes Sociales",
+      "friendFamily": "Amigo/Familia",
+      "googleSearch": "Búsqueda de Google",
+      "advertisement": "Publicidad",
+      "other": "Otro"
+    },
+    "triedApps": {
+      "question": "¿Has probado otras aplicaciones de cuidado de la piel antes?",
+      "yes": "Sí",
+      "no": "No",
+      "notSure": "No estoy seguro"
+    },
+    "skinConcerns": {
+      "question": "¿Cuáles son tus principales preocupaciones de la piel?",
+      "notSure": "No estoy seguro, solo quiero una mejor piel",
+      "acne": "Acné",
+      "wrinklesFinelines": "Arrugas y líneas finas",
+      "dryflakyskin": "Piel seca y escamosa",
+      "enlargedPores": "Poros dilatados"
+    },
+    "skinSensitivity": {
+      "question": "¿Qué tan sensible es tu piel?",
+      "verySensitive": "Muy Sensible",
+      "somewhat": "Algo Sensible",
+      "notVery": "No Muy Sensible",
+      "notSure": "No Estoy Seguro"
+    },
+    "sunExposure": {
+      "question": "¿Cuánta exposición al sol recibes diariamente?",
+      "minimal": "Raramente (0 a 1 hora al día)",
+      "moderate": "A veces (1 a 3 horas al día)",
+      "high": "Frecuentemente (más de 3 horas al día)",
+      "varies": "No estoy seguro"
+    },
+    "clearSkinBarriers": {
+      "question": "¿Cuál es tu mayor barrera para tener una piel clara?",
+      "timeConstraints": "Limitaciones de tiempo",
+      "productCost": "Costo del producto",
+      "confusingInfo": "Información confusa",
+      "lackOfMotivation": "Falta de motivación",
+      "other": "Otro"
+    },
+    "diet": {
+      "question": "¿Sigues una dieta específica?",
+      "classic": "Clásica",
+      "pescatarian": "Pescetariana",
+      "vegetarian": "Vegetariana",
+      "vegan": "Vegana"
+    },
+    "accomplish": {
+      "question": "¿Qué quieres lograr?",
+      "clearAcne": "Eliminar el acné",
+      "preventBreakouts": "Prevenir brotes",
+      "improveTexture": "Mejorar la textura de la piel",
+      "reduceOiliness": "Reducir la grasa",
+      "antiAging": "Anti-envejecimiento",
+      "overallHealth": "Salud general de la piel"
+    }
+  },
+  "results": {
+    "acneLongTerm": {
+      "title": "Resultados del Acné a Largo Plazo",
+      "subtitle": "Contenido de marcador de posición para información de resultados a largo plazo"
+    },
+    "acneClearerSkin": {
+      "title": "Piel Más Clara Más Rápido",
+      "subtitle": "Contenido de marcador de posición para información de piel más clara"
+    },
+    "acneGreatPotential": {
+      "title": "Gran Potencial para Piel Clara",
+      "subtitle": "Contenido de marcador de posición para información del potencial de la piel"
+    }
+  },
+  "features": {
+    "weHonorTrust": {
+      "title": "Valoramos tu confianza",
+      "subtitle": "Ahora vamos a conseguirte una piel clara"
+    },
+    "connectMyFitnessPal": {
+      "title": "Conectar con MyFitnessPal",
+      "subtitle": "Sincroniza tus hábitos alimenticios entre Acne AI y MyFitnessPal para obtener los datos más precisos"
+    },
+    "giveRating": {
+      "title": "Danos una calificación",
+      "subtitle": "Acne AI fue creado para pieles claras",
+      "button": "CONTINUAR"
+    },
+    "notifications": {
+      "title": "Eliminar el acné comienza con las notificaciones",
+      "subtitle": "Acne AI quiere enviarte notificaciones",
+      "dontAllow": "NO PERMITIR",
+      "allow": "PERMITIR"
+    },
+    "referralCode": {
+      "title": "¿Tienes un Código de Referencia?",
+      "subtitle": "Contenido de marcador de posición para entrada de código de referencia"
+    },
+    "skinAnalysis": {
+      "title": "Análisis de la Piel",
+      "subtitle": "Contenido de marcador de posición para análisis de la piel"
+    },
+    "takeSelfie": {
+      "title": "Tómate una Selfie",
+      "subtitle": "Contenido de marcador de posición para instrucciones de selfie"
+    },
+    "gettingReady": {
+      "title": "Estamos Preparando Todo",
+      "subtitle": "Contenido de marcador de posición para preparación"
+    },
+    "planReady": {
+      "title": "¡Felicitaciones! Plan Personalizado Listo",
+      "subtitle": "Contenido de marcador de posición para finalización del plan"
+    }
+  },
+  "trial": {
+    "tryFree": {
+      "title": "Queremos que Pruebes AcneAI Gratis",
+      "subtitle": "Contenido de marcador de posición para oferta de prueba gratuita"
+    },
+    "trialReminder": {
+      "title": "Enviaremos Recordatorio Cuando Termine la Prueba",
+      "subtitle": "Contenido de marcador de posición para recordatorio de prueba"
+    },
+    "startTrial": {
+      "title": "Comienza tu Prueba Gratuita de Tres Días",
+      "subtitle": "Contenido de marcador de posición para inicio de prueba"
+    },
+    "unlockFeatures": {
+      "title": "Desbloquea AcneAI para Alcanzar tus Objetivos Más Rápido",
+      "subtitle": "Contenido de marcador de posición para características premium"
+    },
+    "exclusiveOffers": {
+      "title": "Gana Ofertas Exclusivas",
+      "subtitle": "Contenido de marcador de posición para ofertas exclusivas"
+    },
+    "oneTimeOffer": {
+      "title": "Oferta por Tiempo Limitado",
+      "subtitle": "Contenido de marcador de posición para oferta especial"
+    }
+  },
+  "account": {
+    "createAccount": {
+      "title": "Crear una Cuenta",
+      "subtitle": "Contenido de marcador de posición para creación de cuenta"
+    }
+  },
+  "common": {
+    "continue": "CONTINUAR",
+    "back": "←"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "محتوى نائب لمعلومات لوحة التحكم",
+    "continue": "متابعة"
+  },
+  "language": {
+    "english": "الإنجليزية",
+    "spanish": "الإسبانية",
+    "chinese": "الصينية",
+    "hindi": "الهندية",
+    "arabic": "العربية"
+  },
+  "onboarding": {
+    "welcomeText1": "الطريقة المجانية والممتعة",
+    "welcomeText2": "والفعالة للحصول على",
+    "welcomeText3": "مساعدة العناية بالبشرة",
+    "getStarted": "ابدأ",
+    "signIn": "لدي حساب بالفعل",
+    "charactersPlaceholder": "شخصيات التأهيل\nعنصر نائب للرسم التوضيحي"
+  },
+  "questionnaire": {
+    "continue": "متابعة",
+    "gender": {
+      "question": "ما هو جنسك؟",
+      "male": "ذكر",
+      "female": "أنثى",
+      "other": "آخر"
+    },
+    "age": {
+      "question": "ما هو عمرك؟",
+      "under20": "أقل من 20",
+      "20+": "20+",
+      "30+": "30+",
+      "40+": "40+",
+      "50+": "50+"
+    },
+    "howHeard": {
+      "question": "كيف سمعت عنا؟",
+      "socialMedia": "وسائل التواصل الاجتماعي",
+      "friendFamily": "صديق/عائلة",
+      "googleSearch": "بحث جوجل",
+      "advertisement": "إعلان",
+      "other": "آخر"
+    },
+    "triedApps": {
+      "question": "هل جربت تطبيقات العناية بالبشرة الأخرى من قبل؟",
+      "yes": "نعم",
+      "no": "لا",
+      "notSure": "غير متأكد"
+    },
+    "skinConcerns": {
+      "question": "ما هي مخاوف بشرتك الرئيسية؟",
+      "notSure": "لست متأكدًا، أريد فقط بشرة أفضل",
+      "acne": "حب الشباب",
+      "wrinklesFinelines": "التجاعيد والخطوط الدقيقة",
+      "dryflakyskin": "جفاف وتقشر البشرة",
+      "enlargedPores": "المسام المتضخمة"
+    },
+    "skinSensitivity": {
+      "question": "ما مدى حساسية بشرتك؟",
+      "verySensitive": "حساسة جداً",
+      "somewhat": "حساسة إلى حد ما",
+      "notVery": "ليست حساسة جداً",
+      "notSure": "غير متأكد"
+    },
+    "sunExposure": {
+      "question": "كم تتعرض لأشعة الشمس يوميًا؟",
+      "minimal": "نادراً (من 0 إلى 1 ساعة يوميًا)",
+      "moderate": "أحيانًا (من 1 إلى 3 ساعات يوميًا)",
+      "high": "غالبًا (أكثر من 3 ساعات يوميًا)",
+      "varies": "لست متأكدًا"
+    },
+    "clearSkinBarriers": {
+      "question": "ما هو أكبر عائق لديك للحصول على بشرة صافية؟",
+      "timeConstraints": "قيود الوقت",
+      "productCost": "تكلفة المنتج",
+      "confusingInfo": "معلومات مربكة",
+      "lackOfMotivation": "قلة الدافع",
+      "other": "آخر"
+    },
+    "diet": {
+      "question": "هل تتبع نظامًا غذائيًا معينًا؟",
+      "classic": "كلاسيكي",
+      "pescatarian": "بيسكاتاري",
+      "vegetarian": "نباتي",
+      "vegan": "نباتي صرف"
+    },
+    "accomplish": {
+      "question": "ماذا تريد أن تحقق؟",
+      "clearAcne": "إزالة حب الشباب",
+      "preventBreakouts": "منع الطفح الجلدي",
+      "improveTexture": "تحسين ملمس البشرة",
+      "reduceOiliness": "تقليل الدهنية",
+      "antiAging": "مكافحة الشيخوخة",
+      "overallHealth": "الصحة العامة للبشرة"
+    }
+  },
+  "results": {
+    "acneLongTerm": {
+      "title": "نتائج حب الشباب طويلة المدى",
+      "subtitle": "محتوى نائب لمعلومات النتائج طويلة المدى"
+    },
+    "acneClearerSkin": {
+      "title": "بشرة أكثر صفاءً أسرع",
+      "subtitle": "محتوى نائب لمعلومات البشرة الأكثر صفاءً"
+    },
+    "acneGreatPotential": {
+      "title": "إمكانات رائعة لبشرة صافية",
+      "subtitle": "محتوى نائب لمعلومات إمكانات البشرة"
+    }
+  },
+  "features": {
+    "weHonorTrust": {
+      "title": "نحن نقدر ثقتك",
+      "subtitle": "هيا نساعدك في الحصول على بشرة صافية",
+      "button": "متابعة"
+    },
+    "connectMyFitnessPal": {
+      "title": "الاتصال بـ MyFitnessPal",
+      "subtitle": "قم بمزامنة عاداتك الغذائية بين Acne AI وMyFitnessPal للحصول على أدق البيانات"
+    },
+    "giveRating": {
+      "title": "أعطنا تقييماً",
+      "subtitle": "تم تصميم Acne AI لبشرة صافية",
+      "button": "متابعة"
+    },
+    "notifications": {
+      "title": "التخلص من حب الشباب يبدأ بالإشعارات",
+      "subtitle": "يرغب Acne AI في إرسال إشعارات إليك",
+      "dontAllow": "عدم السماح",
+      "allow": "السماح"
+    },
+    "referralCode": {
+      "title": "هل لديك رمز إحالة؟",
+      "subtitle": "محتوى نائب لإدخال رمز الإحالة"
+    },
+    "skinAnalysis": {
+      "title": "تحليل البشرة",
+      "subtitle": "محتوى نائب لتحليل البشرة"
+    },
+    "takeSelfie": {
+      "title": "التقط صورة ذاتية",
+      "subtitle": "محتوى نائب لتعليمات الصورة الذاتية"
+    },
+    "gettingReady": {
+      "title": "نحن نجهز كل شيء",
+      "subtitle": "محتوى نائب للتحضير"
+    },
+    "planReady": {
+      "title": "تهانينا! خطة مخصصة جاهزة",
+      "subtitle": "محتوى نائب لإكمال الخطة"
+    }
+  },
+  "trial": {
+    "tryFree": {
+      "title": "نريدك أن تجرب AcneAI مجاناً",
+      "subtitle": "محتوى نائب لعرض التجربة المجانية"
+    },
+    "trialReminder": {
+      "title": "سنرسل تذكيراً عند انتهاء التجربة",
+      "subtitle": "محتوى نائب لتذكير التجربة"
+    },
+    "startTrial": {
+      "title": "ابدأ تجربتك المجانية لثلاثة أيام",
+      "subtitle": "محتوى نائب لبداية التجربة"
+    },
+    "unlockFeatures": {
+      "title": "افتح AcneAI للوصول إلى أهدافك بشكل أسرع",
+      "subtitle": "محتوى نائب للميزات المدفوعة"
+    },
+    "exclusiveOffers": {
+      "title": "اربح عروضاً حصرية",
+      "subtitle": "محتوى نائب للعروض الحصرية"
+    },
+    "oneTimeOffer": {
+      "title": "عرض لمرة واحدة",
+      "subtitle": "محتوى نائب للعرض الخاص"
+    }
+  },
+  "account": {
+    "createAccount": {
+      "title": "إنشاء حساب",
+      "subtitle": "محتوى نائب لإنشاء الحساب"
+    }
+  },
+  "common": {
+    "continue": "متابعة",
+    "back": "←"
+  }
+}
