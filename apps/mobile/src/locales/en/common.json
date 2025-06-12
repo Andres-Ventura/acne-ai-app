@@ -12,7 +12,7 @@
     "arabic": "Arabic"
   },
   "onboarding": {
-    "welcomeText1": "The free, fun, and",
+    "welcomeText1": "The fun and",
     "welcomeText2": "effective way to getting",
     "welcomeText3": "skincare help",
     "getStarted": "GET STARTED",
@@ -201,11 +201,49 @@
       "restore": "Restore"
     },
     "trialReminder": {
-      "title": "We will send you a reminder when your trial ends"
+      "title": "We will send you a reminder when your trial ends",
+      "noPaymentDue": "No payment due now",
+      "continue": "CONTINUE",
+      "priceNote": "Just $59.99 per year ($4.99/mo)",
+      "restore": "Restore"
     },
     "startTrial": {
-      "title": "Start Your Three Day Free Trial",
-      "subtitle": "Placeholder content for trial start"
+      "title": "Start your 3-day FREE trial to continue",
+      "alternateTitle": "Unlock acne ai to reach your goals faster",
+      "restore": "Restore",
+      "easyAcneScanning": "Easy acne scanning",
+      "easyAcneScanningSubtitle": "Track your acne journey with just a picture",
+      "getYourDreamSkin": "Get your dream skin",
+      "getYourDreamSkinSubtitle": "We do the heavy lifting searching for the ideal routine and products for you",
+      "personalizedRoutine": "Track your progress",
+      "personalizedRoutineSubtitle": "Keep track with personalized science backed insights and reminders",
+      "noCommitment": "No commitment - Cancel Anytime",
+      "today": {
+        "title": "Today",
+        "subtitle": "Unlock all the app's features like acne scanning and more."
+      },
+      "inTwoDays": {
+        "title": "In 2 days - Reminder",
+        "subtitle": "We'll send you a reminder that your trial is ending soon."
+      },
+      "inThreeDays": {
+        "title": "In 3 days - Billing Starts",
+        "subtitle": "You'll be charged on {{date}} unless you cancel anytime before."
+      },
+      "monthlyTier": {
+        "title": "Monthly",
+        "price": "$9.99/mo"
+      },
+      "yearlyTier": {
+        "header": "3 DAYS FREE",
+        "title": "Yearly",
+        "price": "$4.99/mo"
+      },
+      "payment": "No payment due now",
+      "cancel": "See How to Cancel",
+      "button": "START MY 3-DAY FREE TRIAL",
+      "priceNoteYearly": "Just $59.99 per year ($4.99/mo)",
+      "priceNoteMonthly": "Just $9.99 per month"
     },
     "unlockFeatures": {
       "title": "Unlock AcneAI To Reach Your Goals Faster",
@@ -213,11 +251,20 @@
     },
     "exclusiveOffers": {
       "title": "Win Exclusive Offers",
-      "subtitle": "Placeholder content for exclusive offers"
+      "subtitle": "Grab your permanent discount"
     },
     "oneTimeOffer": {
-      "title": "One Time Offer",
-      "subtitle": "Placeholder content for special offer"
+      "title": "ONE TIME OFFER",
+      "percentOff": "80% OFF\nFOREVER",
+      "offerExpires": "This offer wont be there once you close it",
+      "lowestPrice": "LOWEST PRICE EVER",
+      "yearly": "Yearly",
+      "mo": "mo",
+      "oldFullPrice": "{{price}}", 
+      "newFullPrice": "{{price}}",
+      "newPerMonth": "{{per_month}}/mo",
+      "button": "CLAIM YOUR ONE TIME OFFER",
+      "cancelAnytime": "Cancel anytime Money back guarantee"
     }
   },
   "account": {

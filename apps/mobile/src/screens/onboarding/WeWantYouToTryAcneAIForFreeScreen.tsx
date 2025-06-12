@@ -30,8 +30,14 @@ const WeWantYouToTryAcenAIForFreeScreen: React.FC = () => {
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="white" />
       
+      <StyledView className="absolute top-[80px] left-6 z-10">
+        <StyledTouchableOpacity onPress={() => navigation.goBack()}>
+          <StyledText className="text-gray-400 text-2xl">←</StyledText>
+        </StyledTouchableOpacity>
+      </StyledView>
+
       {/* Restore Button */}
-      <StyledView className="absolute top-[90px] right-6 z-10">
+      <StyledView className="absolute top-[80px] right-6 z-10">
         <StyledText className="text-gray-400 text-sm">
           {t('trial.tryFree.restore')}
         </StyledText>
@@ -53,7 +59,7 @@ const WeWantYouToTryAcenAIForFreeScreen: React.FC = () => {
         </StyledView>
 
         {/* Payment Message */}
-        <StyledView className="flex-row items-center mb-8">
+        <StyledView className="flex-row items-center mb-4">
           <StyledText className="text-green-600 text-lg font-medium mr-2">
             ✓
           </StyledText>

@@ -24,7 +24,7 @@ const OnboardingScreen: React.FC = () => {
   const { t } = useTranslation();
 
   const handleGetStarted = () => {
-    navigation.navigate('QuestionnaireGender' as never);
+    navigation.navigate('CongratulationCustomPlanReady' as never);
   };
 
   const handleSignIn = () => {

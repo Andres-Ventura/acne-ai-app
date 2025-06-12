@@ -68,7 +68,7 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
       navigation.navigate('CongratulationCustomPlanReady' as never);
     }
   };
-  
+
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -97,9 +97,9 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
 
       <StyledView className="flex-1 px-6 pt-4">
-        <StyledScrollView 
+        <StyledScrollView
           className="flex-1"
-          contentContainerStyle={{ 
+          contentContainerStyle={{
             paddingBottom: 20
           }}
           showsVerticalScrollIndicator={false}
@@ -108,7 +108,7 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
           <StyledView className="w-full items-center">
             {/* Character Mascot */}
             <StyledView className="mb-4">
-              <StyledImage 
+              <StyledImage
                 source={require('../../assets/main-character.png')}
                 className="w-20 h-20"
                 resizeMode="contain"
@@ -119,7 +119,7 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
             <StyledText className="text-2xl font-bold text-black mb-8 text-center">
               {t('features.gettingReady.title')}
             </StyledText>
-            
+
             {/* Progress Bar */}
             <StyledView className="w-full h-3 bg-gray-200 rounded-full mb-6 overflow-hidden">
               <Animated.View
@@ -135,8 +135,8 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
                   colors={['#00F0D0', '#8A5CF6']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
-                  style={{ 
-                    width: '100%', 
+                  style={{
+                    width: '100%',
                     height: '100%',
                     borderRadius: 6
                   }}
@@ -165,11 +165,10 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
                     {option.subtitle}
                   </StyledText>
                 </StyledView>
-                
+
                 {/* Checkmark */}
-                <StyledView className={`w-10 h-10 rounded-full justify-center items-center ${
-                  option.completed ? 'bg-[#5CBCBB]' : 'bg-gray-200'
-                }`}>
+                <StyledView className={`w-10 h-10 rounded-full justify-center items-center ${option.completed ? 'bg-[#5CBCBB]' : 'bg-gray-200'
+                  }`}>
                   {option.completed && (
                     <StyledText className="text-white text-lg font-bold">✓</StyledText>
                   )}
@@ -178,23 +177,28 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
             ))}
           </StyledView>
         </StyledScrollView>
+      </StyledView>
 
-        {/* Fixed Continue Button */}
-        <StyledView className="pb-8 pt-4">
-          <StyledTouchableOpacity
-            onPress={handleContinue}
-            disabled={currentStep < 4}
-            className={`w-full h-12 rounded-xl justify-center items-center ${
-              currentStep >= 4 ? 'bg-[#5CBCBB]' : 'bg-gray-300'
-            }`}
-          >
-            <StyledText className={`font-semibold text-base ${
-              currentStep >= 4 ? 'text-white' : 'text-gray-500'
-            }`}>
-              {t('features.gettingReady.continue')}
-            </StyledText>
-          </StyledTouchableOpacity>
-        </StyledView>
+      {/* Fixed Continue Button */}
+      <StyledView className="px-6 pb-6 pt-4 bg-white border-t border-[#E5E5E5]">
+        <StyledTouchableOpacity
+          onPress={handleContinue}
+          disabled={currentStep < 4}
+          className={`w-full h-14 rounded-[14px] justify-center items-center bg-[#1EAFAE]`}
+          style={{
+            borderBottomWidth: 4,
+            borderBottomColor: '#1D8887',
+            shadowColor: 'transparent',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0,
+            shadowRadius: 0,
+            elevation: 0,
+          }}
+        >
+          <StyledText className={`font-bold text-[15px] text-white`}>
+            {t('common.continue')}
+          </StyledText>
+        </StyledTouchableOpacity>
       </StyledView>
     </StyledSafeAreaView>
   );

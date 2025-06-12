@@ -28,7 +28,11 @@ const DashboardScreen: React.FC = () => {
   return (
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="#FFBF2C" />
-      
+      <StyledView className="flex-row justify-between items-center px-6 py-4">
+        <StyledTouchableOpacity onPress={() => navigation.goBack()}>
+          <StyledText className="text-2xl text-gray-600">←</StyledText>
+        </StyledTouchableOpacity>
+      </StyledView>
       <StyledView className="flex-1 justify-center items-center px-6">
         <StyledText className="text-2xl font-bold text-gray-800 mb-4 text-center">
           {t('dashboard.title')}

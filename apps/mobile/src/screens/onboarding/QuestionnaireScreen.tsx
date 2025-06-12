@@ -53,7 +53,6 @@ const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
     navigation.goBack();
   };
 
-  // Convert progress decimal to percentage for width styling
   const progressPercentage = Math.round(progress * 100);
 
   return (

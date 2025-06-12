@@ -53,25 +53,21 @@ const CongratulationCustomPlanReadyScreen: React.FC = () => {
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
       
-      {/* Header with Progress Bar and Back Button */}
-      <StyledView className="px-6 pt-4 pb-6">
-        <StyledView className="flex-row items-center mb-4">
-          <StyledTouchableOpacity 
-            onPress={handleBack}
-            className="mr-4 p-2"
-          >
-            <StyledText className="text-gray-500 text-2xl">←</StyledText>
-          </StyledTouchableOpacity>
-          
-          {/* Progress Bar - Complete */}
-          <StyledView className="flex-1 h-2 bg-gray-200 rounded-full">
-            <StyledView className="h-2 bg-yellow-400 rounded-full w-full" />
-          </StyledView>
-        </StyledView>
+      <StyledView className="absolute top-[80px] left-6 z-10">
+        <StyledTouchableOpacity onPress={() => navigation.goBack()}>
+          <StyledText className="text-gray-400 text-2xl">←</StyledText>
+        </StyledTouchableOpacity>
+      </StyledView>
+
+      {/* Restore Button */}
+      <StyledView className="absolute top-[80px] right-6 z-10">
+        <StyledText className="text-gray-400 text-sm">
+          {t('trial.tryFree.restore')}
+        </StyledText>
       </StyledView>
       
       {/* Main Content */}
-      <StyledView className="flex-1 px-6 pt-6">
+      <StyledView className="flex-1 px-6 mt-20">
         {/* Title */}
         <StyledText className="text-3xl font-bold text-black mb-6 text-center">
           {t('features.planReady.title')}
@@ -146,13 +142,22 @@ const CongratulationCustomPlanReadyScreen: React.FC = () => {
       </StyledView>
       
       {/* Bottom Continue Button */}
-      <StyledView className="px-6 pb-8 pt-4">
+      <StyledView className="px-6 pb-6 pt-4 bg-white border-t border-[#E5E5E5]">
         <StyledTouchableOpacity
           onPress={handleContinue}
-          className="w-full h-12 bg-[#5CBCBB] rounded-xl justify-center items-center"
+          className={`w-full h-14 rounded-[14px] justify-center items-center bg-[#1EAFAE]`}
+          style={{
+            borderBottomWidth: 4,
+            borderBottomColor: '#1D8887',
+            shadowColor: 'transparent',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0,
+            shadowRadius: 0,
+            elevation: 0,
+          }}
         >
-          <StyledText className="text-white font-semibold text-base">
-            {t('features.planReady.continue')}
+          <StyledText className={`font-bold text-[15px] text-white`}>
+            {t('common.continue')}
           </StyledText>
         </StyledTouchableOpacity>
       </StyledView>

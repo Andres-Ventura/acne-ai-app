@@ -17,7 +17,7 @@ const languages = [
   { code: 'ZH', langCode: 'zh', flag: '🇨🇳' },
   { code: 'HI', langCode: 'hi', flag: '🇮🇳' },
   { code: 'AR', langCode: 'ar', flag: '🇸🇦' },
-];
+]
 
 const LanguageSelector: React.FC = () => {
   const { i18n } = useTranslation();

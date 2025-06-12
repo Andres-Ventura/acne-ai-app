@@ -23,13 +23,11 @@ const StyledSafeAreaView = styled(SafeAreaView);
 const AcneLongTermResultsScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
-  
-  // Animation values
+
   const redLineProgress = useRef(new Animated.Value(0)).current;
   const tealLineProgress = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // Start animations when component mounts
     const redLineAnimation = Animated.timing(redLineProgress, {
       toValue: 1,
       duration: 2000,
@@ -42,7 +40,6 @@ const AcneLongTermResultsScreen: React.FC = () => {
       useNativeDriver: false,
     });
 
-    // Start red line first, then teal line slightly delayed
     setTimeout(() => {
       redLineAnimation.start();
     }, 500);
@@ -53,30 +50,46 @@ const AcneLongTermResultsScreen: React.FC = () => {
   }, []);
 
   const handleContinue = () => {
-    // TODO: Navigate to skin concerns screen
     console.log('Continue to skin concerns');
     navigation.navigate('QuestionnaireSkinConcerns' as never);
+  };
+
+  const handleBack = () => {
+    navigation.goBack();
   };
 
   return (
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="#FFBF2C" />
-      
+
+      <StyledView className="flex-row items-center justify-between px-4 py-4">
+        <StyledTouchableOpacity onPress={handleBack} className="p-2">
+          <StyledText className="text-3xl text-gray-400">{t('common.back')}</StyledText>
+        </StyledTouchableOpacity>
+
+        <StyledView className="flex-1 mx-4">
+          <StyledView className="h-5 bg-gray-200 rounded-full">
+            <StyledView
+              className="h-full bg-[#FFBF2C] rounded-full"
+              style={{ width: `41.67%` }}
+            />
+          </StyledView>
+        </StyledView>
+      </StyledView>
+
       <StyledView className="flex-1 px-6 pt-8">
-        {/* Title */}
+
         <StyledText className="text-3xl font-bold text-black mb-12 leading-tight">
           {t('results.acneLongTerm.title')}
         </StyledText>
-        
-        {/* Chart Container */}
+
+
         <StyledView className="mb-8">
-          {/* Chart */}
+
           <StyledView className="h-48 mb-4">
             <Svg height="100%" width="100%" viewBox="0 0 300 120">
-              {/* Horizontal reference line */}
               <Line x1="20" y1="60" x2="280" y2="60" stroke="#E0E0E0" strokeWidth="1" />
-              
-              {/* Inconsistent results line (wavy red line) - dramatic waves with long gaps */}
+
               <AnimatedSvgPath
                 d="M 20 45 Q 50 20 80 45 Q 110 70 140 45 Q 170 20 200 45 Q 230 70 260 45 Q 280 25 290 35"
                 stroke="#FF6B6B"
@@ -88,8 +101,7 @@ const AcneLongTermResultsScreen: React.FC = () => {
                   outputRange: [400, 0],
                 })}
               />
-              
-              {/* Acne AI results line (stable teal line) - horizontal line intersecting red waves */}
+
               <AnimatedSvgLine
                 x1="20"
                 y1="45"
@@ -103,19 +115,16 @@ const AcneLongTermResultsScreen: React.FC = () => {
                   outputRange: [260, 0],
                 })}
               />
-              
-              {/* Labels */}
+
               <SvgText x="20" y="105" fontSize="12" fill="#666">{t('results.acneLongTerm.month1')} 1</SvgText>
               <SvgText x="240" y="105" fontSize="12" fill="#666">{t('results.acneLongTerm.month1')} 6</SvgText>
-              
-              {/* Legend labels */}
+
               <SvgText x="200" y="20" fontSize="11" fill="#FF6B6B">{t('results.acneLongTerm.chartInconsistent')}</SvgText>
               <SvgText x="200" y="32" fontSize="11" fill="#FF6B6B">{t('results.acneLongTerm.chartResults')}</SvgText>
 
             </Svg>
           </StyledView>
-          
-          {/* Acne AI Results Label */}
+
           <StyledView className="bg-[#1EAFAE] px-3 py-1 rounded self-start mb-2">
             <StyledText className="text-white font-bold text-sm">
               Acne AI
@@ -125,22 +134,28 @@ const AcneLongTermResultsScreen: React.FC = () => {
             {t('results.acneLongTerm.results')}
           </StyledText>
         </StyledView>
-        
-        {/* Statistics Text */}
+
         <StyledText className="text-gray-400 text-base mb-8 text-center">
           {t('results.acneLongTerm.chartSubtitle')}
         </StyledText>
-        
-        {/* Spacer to push button to bottom */}
-        <StyledView className="flex-1" />
-        
-        {/* Continue Button */}
+      </StyledView>
+
+      <StyledView className="px-6 pb-6 pt-4 bg-white border-t border-[#E5E5E5] w-full">
         <StyledTouchableOpacity
           onPress={handleContinue}
-          className="w-full h-16 bg-[#1EAFAE] rounded-xl justify-center items-center mb-8"
+          className={`w-full h-14 rounded-[14px] justify-center items-center bg-[#1EAFAE]`}
+          style={{
+            borderBottomWidth: 4,
+            borderBottomColor: '#1D8887',
+            shadowColor: 'transparent',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0,
+            shadowRadius: 0,
+            elevation: 0,
+          }}
         >
-          <StyledText className="text-white font-bold text-lg">
-            {t('results.acneLongTerm.button')}
+          <StyledText className={`font-bold text-[15px] text-white`}>
+            {t('common.continue')}
           </StyledText>
         </StyledTouchableOpacity>
       </StyledView>

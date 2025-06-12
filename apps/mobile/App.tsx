@@ -3,19 +3,19 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import './src/lib/i18n'; // Initialize i18n
-  import OnboardingScreen from './src/screens/onboarding/OnboardingScreen';  
-  import QuestionnaireGenderScreen from './src/screens/onboarding/QuestionnaireGenderScreen';
-  import QuestionnaireAgeScreen from './src/screens/onboarding/QuestionnaireAgeScreen';
-  import QuestionnaireHowHeardScreen from './src/screens/onboarding/QuestionnaireHowHeardScreen';
-  import QuestionnaireTriedAppsScreen from './src/screens/onboarding/QuestionnaireTriedAppsScreen';
-  import AcneLongTermResultsScreen from './src/screens/onboarding/AcneLongTermResultsScreen';
-  import QuestionnaireSkinConcernsScreen from './src/screens/onboarding/QuestionnaireSkinConcernsScreen';
-  import QuestionnaireSkinSensitivityScreen from './src/screens/onboarding/QuestionnaireSkinSensitivityScreen';
-  import QuestionnaireSunExposureScreen from './src/screens/onboarding/QuestionnaireSunExposureScreen';
-  import QuestionnaireClearSkinBarriersScreen from './src/screens/onboarding/QuestionnaireClearSkinBarriersScreen';
-  import AcneClearerSkinFasterScreen from './src/screens/onboarding/AcneClearerSkinFasterScreen';
-  import QuestionnaireDietScreen from './src/screens/onboarding/QuestionnaireDietScreen';
-  import QuestionnaireAccomplishScreen from './src/screens/onboarding/QuestionnaireAccomplishScreen';
+import OnboardingScreen from './src/screens/onboarding/OnboardingScreen';
+import QuestionnaireGenderScreen from './src/screens/onboarding/QuestionnaireGenderScreen';
+import QuestionnaireAgeScreen from './src/screens/onboarding/QuestionnaireAgeScreen';
+import QuestionnaireHowHeardScreen from './src/screens/onboarding/QuestionnaireHowHeardScreen';
+import QuestionnaireTriedAppsScreen from './src/screens/onboarding/QuestionnaireTriedAppsScreen';
+import AcneLongTermResultsScreen from './src/screens/onboarding/AcneLongTermResultsScreen';
+import QuestionnaireSkinConcernsScreen from './src/screens/onboarding/QuestionnaireSkinConcernsScreen';
+import QuestionnaireSkinSensitivityScreen from './src/screens/onboarding/QuestionnaireSkinSensitivityScreen';
+import QuestionnaireSunExposureScreen from './src/screens/onboarding/QuestionnaireSunExposureScreen';
+import QuestionnaireClearSkinBarriersScreen from './src/screens/onboarding/QuestionnaireClearSkinBarriersScreen';
+import AcneClearerSkinFasterScreen from './src/screens/onboarding/AcneClearerSkinFasterScreen';
+import QuestionnaireDietScreen from './src/screens/onboarding/QuestionnaireDietScreen';
+import QuestionnaireAccomplishScreen from './src/screens/onboarding/QuestionnaireAccomplishScreen';
 import AcneGreatClearSkinPotentialScreen from './src/screens/onboarding/AcneGreatClearSkinPotentialScreen';
 import WeHonorYourTrustScreen from './src/screens/onboarding/WeHonorYourTrustScreen';
 import ConnectToMyFitnessPalScreen from './src/screens/onboarding/ConnectToMyFitnessPalScreen';
@@ -29,7 +29,6 @@ import CongratulationCustomPlanReadyScreen from '@/screens/onboarding/Congratula
 import WeWantYouToTryAcneAIForFreeScreen from '@/screens/onboarding/WeWantYouToTryAcneAIForFreeScreen';
 import WillSendReminderWhenTrialEndsScreen from '@/screens/onboarding/WillSendReminderWhenTrialEndsScreen';
 import StartYourThreeDayFreeTrialScreen from '@/screens/onboarding/StartYourThreeDayFreeTrialScreen';
-import UnlockAcneAIToReachYourGoalsFasterScreen from '@/screens/onboarding/UnlockAcneAIToReachYourGoalsFasterScreen';
 import WinExclusiveOffersScreen from '@/screens/onboarding/WinExclusiveOffersScreen';
 import OneTimeOfferScreen from '@/screens/onboarding/OneTimeOfferScreen';
 import CreateAnAccountScreen from '@/screens/onboarding/CreateAnAccountScreen';
@@ -69,7 +68,6 @@ export default function App() {
         <Stack.Screen name="WeWantYouToTryAcneAIForFree" component={WeWantYouToTryAcneAIForFreeScreen} />
         <Stack.Screen name="WillSendReminderWhenTrialEnds" component={WillSendReminderWhenTrialEndsScreen} />
         <Stack.Screen name="StartYourThreeDayFreeTrial" component={StartYourThreeDayFreeTrialScreen} />
-        <Stack.Screen name="UnlockAcneAIToReachYourGoalsFaster" component={UnlockAcneAIToReachYourGoalsFasterScreen} />
         <Stack.Screen name="WinExclusiveOffers" component={WinExclusiveOffersScreen} />
         <Stack.Screen name="OneTimeOffer" component={OneTimeOfferScreen} />
         <Stack.Screen name="CreateAnAccount" component={CreateAnAccountScreen} />
