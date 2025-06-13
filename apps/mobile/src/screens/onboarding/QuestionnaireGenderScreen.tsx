@@ -2,14 +2,12 @@ import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import QuestionnaireScreen from './QuestionnaireScreen';
-import SessionStorage from 'react-native-session-storage';
 
 const QuestionnaireGenderScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
 
-  const handleContinue = async (selectedGender: string) => {
-    SessionStorage.setItem('selectedGender', selectedGender);
+  const handleContinue = (selectedGender: string) => {
     navigation.navigate('QuestionnaireAge' as never);
   };
 
@@ -31,6 +29,7 @@ const QuestionnaireGenderScreen: React.FC = () => {
           text: t('questionnaire.gender.other')
         }
       ]}
+      responseKey="gender"
       onContinue={handleContinue}
     />
   );

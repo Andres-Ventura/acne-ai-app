@@ -81,7 +81,7 @@ const AcneGreatClearSkinPotentialScreen: React.FC = () => {
           <StyledView className="h-5 bg-gray-200 rounded-full">
             <StyledView
               className="h-full bg-[#FFBF2C] rounded-full"
-              style={{ width: `41.67%` }}
+              style={{ width: `${(10.5 /12) * 100}%` }}
             />
           </StyledView>
         </StyledView>

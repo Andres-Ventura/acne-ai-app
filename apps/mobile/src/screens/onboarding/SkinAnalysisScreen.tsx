@@ -57,18 +57,17 @@ const SkinAnalysisScreen: React.FC = () => {
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
       
       {/* Header with Progress Bar and Back Button */}
-      <StyledView className="px-6 pt-4 pb-6">
-        <StyledView className="flex-row items-center mb-4">
-          <StyledTouchableOpacity 
-            onPress={handleBack}
-            className="mr-4 p-2"
-          >
-            <StyledText className="text-gray-500 text-2xl">←</StyledText>
-          </StyledTouchableOpacity>
-          
-          {/* Progress Bar */}
-          <StyledView className="flex-1 h-2 bg-gray-200 rounded-full">
-            <StyledView className="h-2 bg-yellow-400 rounded-full" style={{ width: '95%' }} />
+      <StyledView className="flex-row items-center justify-between px-4 py-4">
+        <StyledTouchableOpacity onPress={handleBack} className="p-2">
+          <StyledText className="text-3xl text-gray-400">{t('common.back')}</StyledText>
+        </StyledTouchableOpacity>
+
+        <StyledView className="flex-1 mx-4">
+          <StyledView className="h-5 bg-gray-200 rounded-full">
+            <StyledView
+              className="h-full bg-[#FFBF2C] rounded-full"
+              style={{ width: `${(11.5 /12) * 100}%` }}
+            />
           </StyledView>
         </StyledView>
       </StyledView>
@@ -103,12 +102,20 @@ const SkinAnalysisScreen: React.FC = () => {
         {/* Take a Selfie Button */}
         <StyledTouchableOpacity
           onPress={handleTakeSelfie}
-          className="w-full h-16 bg-[#5CBCBB] rounded-2xl justify-center items-center flex-row"
+          className="w-full h-14 rounded-[14px] justify-center items-center bg-[#1EAFAE]"
+          style={{
+            borderBottomWidth: 4,
+            borderBottomColor: '#1D8887',
+            shadowColor: 'transparent',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0,
+            shadowRadius: 0,
+            elevation: 0,
+          }}
         >
-          <StyledText className="text-white font-bold text-lg mr-2">
+          <StyledText className="text-white font-bold text-lg flex-row items-center">
             {t('features.skinAnalysis.selfieButton')}
           </StyledText>
-          <StyledText className="text-white text-xl">📷</StyledText>
         </StyledTouchableOpacity>
         
         {/* Upload Existing Image Button */}

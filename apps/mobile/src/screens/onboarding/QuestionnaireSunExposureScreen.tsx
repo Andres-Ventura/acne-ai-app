@@ -23,6 +23,7 @@ const QuestionnaireSunExposureScreen: React.FC = () => {
         { text: t('questionnaire.sunExposure.high') },
         { text: t('questionnaire.sunExposure.varies') }
       ]}
+      responseKey="sunExposure"
       onContinue={handleContinue}
     />
   );

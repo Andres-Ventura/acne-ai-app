@@ -24,6 +24,7 @@ const QuestionnaireHowHeardScreen: React.FC = () => {
         { image: require('../../assets/onboarding/socials/google.png'), text: t('questionnaire.howHeard.google') },
         { image: require('../../assets/onboarding/socials/youtube.png'), text: t('questionnaire.howHeard.youtube') }
       ]}
+      responseKey="howHeard"
       onContinue={handleContinue}
     />
   );

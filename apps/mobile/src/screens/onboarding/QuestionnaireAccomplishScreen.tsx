@@ -15,7 +15,7 @@ const QuestionnaireAccomplishScreen: React.FC = () => {
 
   return (
     <QuestionnaireScreen
-      progress={12 / 12}
+      progress={10 / 12}
       question={t('questionnaire.accomplish.question')}
       options={[
         { text: t('questionnaire.accomplish.stayMotivated') },
@@ -23,6 +23,7 @@ const QuestionnaireAccomplishScreen: React.FC = () => {
         { text: t('questionnaire.accomplish.lookHealther') },
         { text: t('questionnaire.accomplish.boostEnergy') }
       ]}
+      responseKey="goal"
       onContinue={handleContinue}
     />
   );

@@ -50,7 +50,6 @@ const AcneClearerSkinFasterScreen: React.FC = () => {
   }, []);
 
   const handleContinue = () => {
-    // TODO: Navigate to diet screen
     console.log('Continue to diet');
     navigation.navigate('QuestionnaireDiet' as never);
   };
@@ -74,7 +73,7 @@ const AcneClearerSkinFasterScreen: React.FC = () => {
           <StyledView className="h-5 bg-gray-200 rounded-full">
             <StyledView
               className="h-full bg-[#FFBF2C] rounded-full"
-              style={{ width: '60%' }}
+              style={{ width: `${(9/12) * 100}%` }}
             />
           </StyledView>
         </StyledView>

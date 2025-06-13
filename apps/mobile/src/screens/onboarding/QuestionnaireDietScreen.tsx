@@ -15,7 +15,7 @@ const QuestionnaireDietScreen: React.FC = () => {
 
   return (
     <QuestionnaireScreen
-      progress={11 / 12}
+      progress={9.5 / 12}
       question={t('questionnaire.diet.question')}
       options={[
         { text: t('questionnaire.diet.classic') },
@@ -23,6 +23,7 @@ const QuestionnaireDietScreen: React.FC = () => {
         { text: t('questionnaire.diet.vegetarian') },
         { text: t('questionnaire.diet.vegan') }
       ]}
+      responseKey="diet"
       onContinue={handleContinue}
     />
   );

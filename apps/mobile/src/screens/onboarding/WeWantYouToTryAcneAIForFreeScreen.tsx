@@ -29,13 +29,7 @@ const WeWantYouToTryAcenAIForFreeScreen: React.FC = () => {
   return (
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="white" />
-      
-      <StyledView className="absolute top-[80px] left-6 z-10">
-        <StyledTouchableOpacity onPress={() => navigation.goBack()}>
-          <StyledText className="text-gray-400 text-2xl">←</StyledText>
-        </StyledTouchableOpacity>
-      </StyledView>
-
+ 
       {/* Restore Button */}
       <StyledView className="absolute top-[80px] right-6 z-10">
         <StyledText className="text-gray-400 text-sm">

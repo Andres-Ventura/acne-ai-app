@@ -24,6 +24,7 @@ const QuestionnaireClearSkinBarriersScreen: React.FC = () => {
         { text: t('questionnaire.clearSkinBarriers.lackOfMotivation') },
         { text: t('questionnaire.clearSkinBarriers.other') }
       ]}
+      responseKey="clearSkinBarriers"
       onContinue={handleContinue}
     />
   );

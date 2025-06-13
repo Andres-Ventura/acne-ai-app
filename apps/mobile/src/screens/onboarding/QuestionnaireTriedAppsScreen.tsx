@@ -21,6 +21,7 @@ const QuestionnaireTriedAppsScreen: React.FC = () => {
         { image: require('../../assets/onboarding/tried-other-apps/green_check_icon.png'), text: t('questionnaire.triedApps.yes') },
         { image: require('../../assets/onboarding/tried-other-apps/red_x_icon.png'), text: t('questionnaire.triedApps.no') },
       ]}
+      responseKey="triedApps"
       onContinue={handleContinue}
     />
   );

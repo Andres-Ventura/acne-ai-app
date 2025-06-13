@@ -137,8 +137,17 @@
     },
     "giveRating": {
       "title": "Give Us A Rating",
-      "subtitle": "acne ai was made for clear skins",
-      "button": "CONTINUE"
+      "subtitle": "acne ai was made\nfor clear skins",
+      "reviews": [
+        {
+          "name": "Daniel Kiets",
+          "text": "acne ai changed my life. I thought I was a goner with my acne but acne ai came up from the ashes and saved me."
+        },
+        {
+          "name": "Jane Smith",
+          "text": "acne ai gave me back confidence in my skin within weeks—nothing else worked like this!"
+        }
+      ]
     },
     "notifications": {
       "title": "Clear acne starts with notifications",
@@ -165,7 +174,7 @@
       "existingImageButton": "UPLOAD EXISTING IMAGE"
     },
     "gettingReady": {
-      "title": "We’re getting everything ready for you",
+      "title": "We're getting everything ready for you",
       "subtitle": "Placeholder content for preparation",
       "progress": {
         "customizingAcneAI": "Customizing your acne plan...",

@@ -80,15 +80,27 @@ const NotificationsReminderScreen: React.FC = () => {
             {/* Allow Button */}
             <StyledTouchableOpacity
               onPress={handleAllow}
-              className="flex-1 h-14 bg-[#5CBCBB] rounded-2xl justify-center items-center"
+              className="flex-1 h-14 rounded-[14px] justify-center items-center bg-[#1EAFAE]"
+              style={{
+                borderBottomWidth: 4,
+                borderBottomColor: '#1D8887',
+                shadowColor: 'transparent',
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0,
+                shadowRadius: 0,
+                elevation: 0,
+              }}
             >
               <StyledText className="text-white font-bold text-base">
                 {t('features.notifications.allow')}
               </StyledText>
             </StyledTouchableOpacity>
           </StyledView>
+          
         </StyledView>
       </StyledView>
+
+      
     </StyledSafeAreaView>
   );
 };

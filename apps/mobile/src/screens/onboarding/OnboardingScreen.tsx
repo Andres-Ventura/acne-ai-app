@@ -17,14 +17,14 @@ const StyledText = styled(Text);
 const StyledTouchableOpacity = styled(TouchableOpacity);
 const StyledSafeAreaView = styled(SafeAreaView);
 const StyledImage = styled(Image);
-
+ 
 
 const OnboardingScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
 
   const handleGetStarted = () => {
-    navigation.navigate('CongratulationCustomPlanReady' as never);
+    navigation.navigate('QuestionnaireGender' as never);
   };
 
   const handleSignIn = () => {

@@ -11,6 +11,7 @@ import {
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { saveOnboardingResponse } from '../../lib/tempStorage';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -29,6 +30,7 @@ interface QuestionnaireScreenProps {
   question: string;
   options: Option[];
   onContinue: (selectedOption: string) => void;
+  responseKey: string;
   characterImage?: any;
 }
 
@@ -37,16 +39,21 @@ const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
   question,
   options,
   onContinue,
+  responseKey,
   characterImage = require('../../assets/main-character.png')
 }) => {
   const navigation = useNavigation();
   const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
-  const handleContinue = () => {
-    if (selectedOption) {
-      onContinue(selectedOption);
-    }
+  const handleContinue = async () => {
+    if (!selectedOption) return;
+
+    // Persist answer for later account creation
+    await saveOnboardingResponse(responseKey, selectedOption);
+
+    // Proceed with original handler (navigation etc.)
+    onContinue(selectedOption);
   };
 
   const handleBack = () => {
@@ -106,7 +113,7 @@ const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
                 borderLeftWidth: 0,
                 borderTopColor: 'transparent',
                 borderBottomColor: 'transparent',
-                borderRightColor: '#e5e7eb', // gray-200 border
+                borderRightColor: '#e5e7eb',
                 borderLeftColor: 'transparent',
               }}
             />
@@ -122,7 +129,7 @@ const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
                 borderLeftWidth: 0,
                 borderTopColor: 'transparent',
                 borderBottomColor: 'transparent',
-                borderRightColor: 'white', // white fill
+                borderRightColor: 'white',
                 borderLeftColor: 'transparent',
               }}
             />
@@ -135,19 +142,12 @@ const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
             <StyledTouchableOpacity
               key={index}
               onPress={() => setSelectedOption(option.text)}
-              className={`w-full h-14 px-4 rounded-xl border ${option.image ? 'flex-row items-center justify-center' : 'flex items-center justify-center'} ${selectedOption === option.text
+              className={`w-full h-14 px-4 rounded-xl border ${option.image ? 'flex-row items-center justify-start' : 'flex items-center justify-center'} ${selectedOption === option.text
                 ? 'bg-[#E0F4FF] border-[#66CCFF] border-2'
                 : 'bg-white border-2 border-gray-200'
                 }`}
             >
-              {option.image && (
-                <StyledImage
-                  source={option.image}
-                  className="w-[44px] h-[44px] mr-4"
-                  resizeMode="contain"
-                />
-              )}
-              <StyledText className={`text-base font-bold ${selectedOption === option.text
+              <StyledText className={`text-base font-bold ${option.image ? 'flex-1 text-center' : 'text-center'} ${selectedOption === option.text
                 ? 'text-[#1C90F3]'
                 : 'text-gray-700'
                 }`}>
@@ -182,6 +182,8 @@ const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
           </StyledText>
         </StyledTouchableOpacity>
       </StyledView>
+
+      
 
     </StyledSafeAreaView>
   );

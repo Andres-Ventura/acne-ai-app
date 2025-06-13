@@ -24,6 +24,7 @@ const QuestionnaireSkinConcernsScreen: React.FC = () => {
         { text: t('questionnaire.skinConcerns.dryflakyskin') },
         { text: t('questionnaire.skinConcerns.enlargedPores') }
       ]}
+      responseKey="skinConcerns"
       onContinue={handleContinue}
     />
   );

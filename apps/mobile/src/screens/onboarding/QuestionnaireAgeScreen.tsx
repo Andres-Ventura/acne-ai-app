@@ -25,6 +25,7 @@ const QuestionnaireAgeScreen: React.FC = () => {
         { image: require('../../assets/onboarding/age-group/40s.png'), text: t('questionnaire.age.40+') },
         { image: require('../../assets/onboarding/age-group/50s.png'), text: t('questionnaire.age.50+') }
       ]}
+      responseKey="age"
       onContinue={handleContinue}
     />
   );

@@ -35,10 +35,12 @@ const OneTimeOfferScreen: React.FC = () => {
   const route = useRoute() as any;
   const prize: Prize | undefined = route.params?.prize;
 
-  // if the user doesnt accept the offer, navigate to the congratulation screen again
-  // and restart the loop of selling points 
+  // Briefly show the congratulation plan page, then navigate to the try acne ai screen
   const handleClose = () => {
     navigation.navigate('CongratulationCustomPlanReady' as never);
+    setTimeout(() => {
+      navigation.navigate('WeWantYouToTryAcneAIForFree' as never);
+    }, 500); // 2-second delay
   };
 
   const handleClaimOffer = () => {

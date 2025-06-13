@@ -65,10 +65,9 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
 
   const handleContinue = () => {
     if (currentStep >= 4) {
-      navigation.navigate('CongratulationCustomPlanReady' as never);
+      navigation.navigate('WeWantYouToTryAcneAIForFree' as never);
     }
   };
-
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -83,7 +82,7 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
           }).start();
           return newStep;
         } else {
-          // Navigate to next screen after completio
+          // Navigate to next screen after completion
           return prev;
         }
       });
@@ -184,10 +183,10 @@ const WeAreGettingEverythingReadyScreen: React.FC = () => {
         <StyledTouchableOpacity
           onPress={handleContinue}
           disabled={currentStep < 4}
-          className={`w-full h-14 rounded-[14px] justify-center items-center bg-[#1EAFAE]`}
+          className={`w-full h-14 rounded-[14px] justify-center items-center ${currentStep < 4 ? 'bg-gray-400' : 'bg-[#1EAFAE]'}`}
           style={{
             borderBottomWidth: 4,
-            borderBottomColor: '#1D8887',
+            borderBottomColor: currentStep < 4 ? '#9CA3AF' : '#1D8887',
             shadowColor: 'transparent',
             shadowOffset: { width: 0, height: 0 },
             shadowOpacity: 0,

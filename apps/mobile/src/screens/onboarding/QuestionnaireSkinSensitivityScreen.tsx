@@ -23,6 +23,7 @@ const QuestionnaireSkinSensitivityScreen: React.FC = () => {
         { text: t('questionnaire.skinSensitivity.notVery') },
         { text: t('questionnaire.skinSensitivity.notSure') }
       ]}
+      responseKey="skinSensitivity"
       onContinue={handleContinue}
     />
   );

@@ -11,6 +11,7 @@ import {
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import ConfettiCannon from 'react-native-confetti-cannon';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -30,9 +31,10 @@ interface Prize {
 }
 
 // Animated Prize Box (revamped to be card-like and optimized for multiple instances)
-const PrizeBox: React.FC<{ disabled?: boolean; onReveal: (prize: Prize) => void }> = ({ disabled, onReveal }) => {
+const PrizeBox: React.FC<{ disabled?: boolean; onReveal: (prize: Prize, origin: { x: number; y: number }) => void }> = ({ disabled, onReveal }) => {
   const [opened, setOpened] = useState(false);
   const [prize] = useState<Prize>(() => defaultPrizes[Math.floor(Math.random() * defaultPrizes.length)]);
+  const [layout, setLayout] = useState<{ x: number; y: number; width: number; height: number }>({ x: 0, y: 0, width: 0, height: 0 });
 
   const frontOpacity = useRef(new Animated.Value(1)).current;
   const backOpacity = useRef(new Animated.Value(0)).current;
@@ -40,6 +42,13 @@ const PrizeBox: React.FC<{ disabled?: boolean; onReveal: (prize: Prize) => void 
   const openBox = () => {
     if (opened || disabled) return;
     setOpened(true);
+
+    // Inform parent immediately so confetti aligns with flip
+    const origin = {
+      x: layout.x + layout.width / 2,
+      y: layout.y + layout.height / 2,
+    };
+    onReveal(prize, origin);
 
     // simple cross-fade with a pop scale
     Animated.sequence([
@@ -55,11 +64,16 @@ const PrizeBox: React.FC<{ disabled?: boolean; onReveal: (prize: Prize) => void 
         easing: Easing.out(Easing.ease),
         useNativeDriver: true,
       }),
-    ]).start(() => onReveal(prize));
+    ]).start();
   };
 
   return (
-    <TouchableOpacity activeOpacity={0.9} onPress={openBox} disabled={opened || disabled}>
+    <TouchableOpacity
+      activeOpacity={0.9}
+      onPress={openBox}
+      disabled={opened || disabled}
+      onLayout={(e) => setLayout(e.nativeEvent.layout)}
+    >
       {/* Closed ‑ front side */}
       <Animated.View
         style={{
@@ -116,13 +130,15 @@ const WinExclusiveOffersScreen: React.FC = () => {
   const { t } = useTranslation();
   
   const [revealed, setRevealed] = useState<Prize | null>(null);
+  const [confettiConfig, setConfettiConfig] = useState<{ show: boolean; origin: { x: number; y: number } | null }>({ show: false, origin: null });
 
-  const handlePrizeReveal = (prize: Prize) => {
+  const handlePrizeReveal = (prize: Prize, origin: { x: number; y: number }) => {
     setRevealed(prize);
+    setConfettiConfig({ show: true, origin });
     // short delay to allow user to see the prize, then navigate
     setTimeout(() => {
       (navigation as any).navigate('OneTimeOffer', { prize });
-    }, 800);
+    }, 2000);
   };
 
   const handleContinue = () => {
@@ -140,9 +156,9 @@ const WinExclusiveOffersScreen: React.FC = () => {
       </StyledView>
     
     
-    <StyledView className="flex-1 justify-center items-center px-8">
+    <StyledView className="flex-1 px-6">
       {/* Header Text */}
-      <StyledText className="text-3xl font-bold text-black text-center leading-tight">
+      <StyledText className="text-3xl font-bold text-black text-center leading-tight mb-2">
         {t('trial.exclusiveOffers.title')}
       </StyledText>
       <StyledText className="text-lg font-medium text-black text-center leading-tight">
@@ -150,14 +166,27 @@ const WinExclusiveOffersScreen: React.FC = () => {
       </StyledText>
 
       {/* Multiple Prize Boxes */}
-      <StyledText className="text-lg text-gray-700 text-center mt-4 mb-6">
-        {t('trial.exclusiveOffers.tapToReveal', 'Tap one box to reveal your prize!')}
-      </StyledText>
+      <StyledView className="flex-1 justify-start mt-32">
+        <StyledText className="text-lg text-gray-700 text-center mb-6">
+          {t('trial.exclusiveOffers.tapToReveal', 'Tap one box to reveal your prize!')}
+        </StyledText>
 
-      <StyledView className="flex-row justify-between w-full max-w-md">
-        {[0, 1, 2].map((i) => (
-          <PrizeBox key={i} disabled={Boolean(revealed)} onReveal={(p) => handlePrizeReveal(p)} />
-        ))}
+        <StyledView className="flex-row justify-between w-full max-w-md">
+          {[0, 1, 2].map((i) => (
+            <PrizeBox key={i} disabled={Boolean(revealed)} onReveal={handlePrizeReveal} />
+          ))}
+        </StyledView>
+
+        {confettiConfig.show && confettiConfig.origin && (
+          <ConfettiCannon
+            count={120}
+            origin={confettiConfig.origin}
+            fadeOut
+            fallSpeed={3000}
+            explosionSpeed={400}
+            onAnimationEnd={() => setConfettiConfig({ show: false, origin: null })}
+          />
+        )}
       </StyledView>
     </StyledView>
   </StyledSafeAreaView>

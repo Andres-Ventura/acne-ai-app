@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,8 @@ import {
 } from 'react-native';
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
-// @ts-ignore – type declarations added once module installed
-// import appleAuth, {
-//   AppleAuthRequestScope,
-//   AppleAuthRequestOperation,
-// } from '@invertase/react-native-apple-authentication';
-// @ts-ignore – type declarations added once module installed
-// import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import { getAllOnboardingResponses } from '@/lib/tempStorage';
+import { useTranslation } from 'react-i18next';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -24,29 +19,16 @@ const StyledSafeAreaView = styled(SafeAreaView);
 
 const CreateAnAccountScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useTranslation();
 
-  // Configure Google Sign-In once at mount
-  // useEffect(() => {
-  //   GoogleSignin.configure({
-  //     webClientId: 'YOUR_WEB_CLIENT_ID.apps.googleusercontent.com', // replace with real client id
-  //     offlineAccess: true,
-  //   });
-  // }, []);
+  const handleBack = () => {
+    navigation.goBack();
+  };
 
   const handleAppleSignIn = async () => {
     try {
-      // const appleAuthRequestResponse = await appleAuth.performRequest({
-      //   requestedOperation: AppleAuthRequestOperation.LOGIN,
-      //   requestedScopes: [AppleAuthRequestScope.EMAIL, AppleAuthRequestScope.FULL_NAME],
-      // });
-
-      // const { user, email, identityToken } = appleAuthRequestResponse;
-
-      // if (identityToken) {
-      //   // TODO: send identityToken to backend to create / sign-in user
-      //   // Example: await api.authWithApple({ identityToken })
-      //   navigation.navigate('Dashboard' as never);
-      // }
+      const test = await getAllOnboardingResponses();
+      console.log('test', test);
     } catch (error) {
       console.log('Apple sign-in error', error);
     }
@@ -54,21 +36,9 @@ const CreateAnAccountScreen: React.FC = () => {
 
   const handleGoogleSignIn = async () => {
     try {
-      // await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-      // const userInfo = await GoogleSignin.signIn();
-      // const idToken = userInfo.idToken;
 
-      // if (idToken) {
-      //   // TODO: send idToken to backend to create / sign-in user
-      //   // Example: await api.authWithGoogle({ idToken })
-      //   navigation.navigate('Dashboard' as never);
-      // }
     } catch (error: any) {
-      // if (error.code === statusCodes.SIGN_IN_CANCELLED) {
-      //   // user cancelled
-      // } else {
-      //   console.log('Google sign-in error', error);
-      // }
+
     }
   };
 
@@ -76,19 +46,23 @@ const CreateAnAccountScreen: React.FC = () => {
     <StyledSafeAreaView className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" backgroundColor="#fff" />
       {/* Top bar and back arrow */}
-      <StyledView className="flex-row items-center px-4 pt-4 pb-2">
-        <StyledTouchableOpacity onPress={() => navigation.goBack()} className="mr-2">
-          <StyledText style={{ fontSize: 28, color: '#888' }}>{'←'}</StyledText>
+      <StyledView className="flex-row items-center justify-between px-4 py-4">
+        <StyledTouchableOpacity onPress={handleBack} className="p-2">
+          <StyledText className="text-3xl text-gray-400">{t('common.back')}</StyledText>
         </StyledTouchableOpacity>
-        <View style={{ flex: 1 }}>
-          <View style={{ height: 16, justifyContent: 'center' }}>
-            <View style={{ height: 16, borderRadius: 8, backgroundColor: '#FFBF2C', width: '100%' }} />
-          </View>
-        </View>
+
+        <StyledView className="flex-1 mx-4">
+          <StyledView className="h-5 bg-gray-200 rounded-full">
+            <StyledView
+              className="h-full bg-[#FFBF2C] rounded-full"
+              style={{ width: `${(12 /12) * 100}%` }}
+            />
+          </StyledView>
+        </StyledView>
       </StyledView>
 
       {/* Title */}
-      <StyledView className="px-6 mt-4 mb-8">
+      <StyledView className="px-6 mt-4">
         <StyledText className="text-3xl font-bold text-black">Create an account</StyledText>
       </StyledView>
 
@@ -110,7 +84,7 @@ const CreateAnAccountScreen: React.FC = () => {
           className="w-11/12 max-w-md h-14 bg-white border border-black rounded-full flex-row items-center justify-center"
           activeOpacity={0.9}
         >
-          <Image source={require('../../assets/google-logo.png')} style={{ width: 22, height: 22, marginRight: 12, resizeMode: 'contain', marginTop: 1 }} />
+          <Image source={require('../../assets/onboarding/socials/google.png')} style={{ width: 25, height: 25, marginRight: 12, marginLeft: 10, resizeMode: 'contain', marginTop: 1 }} />
           <StyledText className="text-black text-lg font-semibold">Sign in with Google</StyledText>
         </StyledTouchableOpacity>
       </StyledView>

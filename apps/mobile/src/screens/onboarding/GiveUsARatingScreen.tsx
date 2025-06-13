@@ -17,6 +17,7 @@ const StyledText = styled(Text);
 const StyledTouchableOpacity = styled(TouchableOpacity);
 const StyledSafeAreaView = styled(SafeAreaView);
 const StyledScrollView = styled(ScrollView);
+const StyledImage = styled(Image);
 
 const StarRating: React.FC = () => {
   return (
@@ -33,30 +34,21 @@ const StarRating: React.FC = () => {
 const ProfilePictures: React.FC = () => {
   return (
     <StyledView className="flex-row justify-center items-center mb-8">
-      <StyledView className="w-16 h-16 bg-gray-300 rounded-full mr-2" />
-      <StyledView className="w-16 h-16 bg-gray-400 rounded-full mr-2" />
-      <StyledView className="w-16 h-16 bg-gray-500 rounded-full" />
-    </StyledView>
-  );
-};
-
-const TestimonialCard: React.FC<{ name: string; text: string }> = ({ name, text }) => {
-  return (
-    <StyledView className="bg-gray-50 rounded-2xl p-4 mb-4 mx-4">
-      <StyledView className="flex-row items-center mb-3">
-        <StyledView className="w-10 h-10 bg-gray-300 rounded-full mr-3" />
-        <StyledView className="flex-1">
-          <StyledText className="font-semibold text-gray-800 mb-1">{name}</StyledText>
-          <StyledView className="flex-row">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <StyledText key={star} className="text-yellow-400 text-sm mr-1">
-                ⭐
-              </StyledText>
-            ))}
-          </StyledView>
-        </StyledView>
-      </StyledView>
-      <StyledText className="text-gray-700 text-sm leading-5">{text}</StyledText>
+      <StyledImage
+        source={require('../../assets/onboarding/give-us-a-rating/person-one.png')}
+        className="w-16 h-16 rounded-full mr-2"
+        resizeMode="cover"
+      />
+      <StyledImage
+        source={require('../../assets/onboarding/give-us-a-rating/person-two.png')}
+        className="w-16 h-16 rounded-full mr-2"
+        resizeMode="cover"
+      />
+      <StyledImage
+        source={require('../../assets/onboarding/give-us-a-rating/person-four.png')}
+        className="w-16 h-16 rounded-full"
+        resizeMode="cover"
+      />
     </StyledView>
   );
 };
@@ -78,7 +70,7 @@ const GiveUsARatingScreen: React.FC = () => {
         <StyledView className="flex-1 px-6 pt-12">
           {/* Header */}
           <StyledText className="text-3xl font-bold text-gray-800 text-center mb-8">
-            Give us a rating
+            {t('features.giveRating.title')}
           </StyledText>
           
           {/* Star Rating */}
@@ -86,22 +78,73 @@ const GiveUsARatingScreen: React.FC = () => {
           
           {/* Tagline */}
           <StyledText className="text-xl font-semibold text-gray-800 text-center mb-6">
-            acne ai was made{'\n'}for clear skins
+            {t('features.giveRating.subtitle')}
           </StyledText>
           
           {/* Profile Pictures */}
           <ProfilePictures />
           
-          {/* Testimonials */}
-          <TestimonialCard 
-            name="Daniel Kiets"
-            text="acne ai changed my life I thought I was a goner with my acne but acne ai game up from the ashes and saved me"
-          />
-          
-          <TestimonialCard 
-            name="Daniel Kiets"
-            text="acne ai changed my life I thought I was a goner with my acne but acne ai"
-          />
+          {/* Testimonials - one per section */}
+          {(() => {
+            const reviews = t('features.giveRating.reviews', {
+              returnObjects: true,
+            }) as Array<{ name: string; text: string }>;
+
+            if (!reviews.length) return null;
+
+            const first = reviews[0];
+            const second = reviews[1];
+
+            return (
+              <>
+                {/* First Review Card */}
+                <StyledView className="bg-gray-50 rounded-2xl p-4 mb-4 mx-4">
+                  <StyledView className="flex-row items-center mb-3">
+                    <StyledImage
+                      source={require('../../assets/onboarding/give-us-a-rating/person-five.png')}
+                      className="w-10 h-10 rounded-full mr-3"
+                      resizeMode="cover"
+                    />
+                    <StyledView className="flex-1">
+                      <StyledText className="font-semibold text-gray-800 mb-1">{first.name}</StyledText>
+                      <StyledView className="flex-row">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <StyledText key={star} className="text-yellow-400 text-sm mr-1">
+                            ⭐
+                          </StyledText>
+                        ))}
+                      </StyledView>
+                    </StyledView>
+                  </StyledView>
+                  <StyledText className="text-gray-700 text-sm leading-5">{first.text}</StyledText>
+                </StyledView>
+
+                {/* Second Review Card */}
+                {second && (
+                  <StyledView className="bg-gray-50 rounded-2xl p-4 mb-4 mx-4">
+                    <StyledView className="flex-row items-center mb-3">
+                      <StyledImage
+                        source={require('../../assets/onboarding/give-us-a-rating/person-three.png')}
+                        className="w-10 h-10 rounded-full mr-3"
+                        resizeMode="cover"
+                      />
+                      <StyledView className="flex-1">
+                        <StyledText className="font-semibold text-gray-800 mb-1">{second.name}</StyledText>
+                        <StyledView className="flex-row">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <StyledText key={star} className="text-yellow-400 text-sm mr-1">
+                              ⭐
+                            </StyledText>
+                          ))}
+                        </StyledView>
+                      </StyledView>
+                    </StyledView>
+                    <StyledText className="text-gray-700 text-sm leading-5">{second.text}</StyledText>
+                  </StyledView>
+                )}
+              </>
+            );
+          })()}
         </StyledView>
       </StyledScrollView>
       
@@ -116,7 +159,7 @@ const GiveUsARatingScreen: React.FC = () => {
           }}
         >
           <StyledText className="text-white font-bold text-[15px] uppercase">
-            CONTINUE
+            {t('common.continue')}
           </StyledText>
         </StyledTouchableOpacity>
       </StyledView>

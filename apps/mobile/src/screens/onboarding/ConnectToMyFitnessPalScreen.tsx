@@ -10,6 +10,8 @@ import {
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next'; 
+import { saveOnboardingResponse } from '@/lib/tempStorage';
+import { requestHealthPermissions } from '@/lib/health';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -21,14 +23,14 @@ const ConnectToMyFitnessPalScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
 
-  const handleContinue = () => {
-    // TODO: Navigate to diet screen
-    console.log('Continue to diet');
+  const handleContinue = async () => {
+    await requestHealthPermissions();
+    await saveOnboardingResponse('myfitnesspal', true);
     navigation.navigate('GiveUsARating' as never);
   };
 
-  const handleNotNow = () => {
-    console.log('Skip MyFitnessPal connection');
+  const handleNotNow = async () => {
+    await saveOnboardingResponse('myfitnesspal', false);
     navigation.navigate('GiveUsARating' as never);
   };
 
