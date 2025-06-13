@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import { styled } from 'nativewind';
 import { useNavigation } from '@react-navigation/native';
-import { getAllOnboardingResponses } from '@/lib/tempStorage';
 import { useTranslation } from 'react-i18next';
 
 const StyledView = styled(View);
@@ -27,8 +26,7 @@ const CreateAnAccountScreen: React.FC = () => {
 
   const handleAppleSignIn = async () => {
     try {
-      const test = await getAllOnboardingResponses();
-      console.log('test', test);
+      navigation.navigate('Dashboard' as never);
     } catch (error) {
       console.log('Apple sign-in error', error);
     }
@@ -37,6 +35,7 @@ const CreateAnAccountScreen: React.FC = () => {
   const handleGoogleSignIn = async () => {
     try {
 
+      navigation.navigate('Dashboard' as never);
     } catch (error: any) {
 
     }

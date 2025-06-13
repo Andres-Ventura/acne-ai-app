@@ -31,8 +31,10 @@ import WillSendReminderWhenTrialEndsScreen from '@/screens/onboarding/WillSendRe
 import StartYourThreeDayFreeTrialScreen from '@/screens/onboarding/StartYourThreeDayFreeTrialScreen';
 import WinExclusiveOffersScreen from '@/screens/onboarding/WinExclusiveOffersScreen';
 import OneTimeOfferScreen from '@/screens/onboarding/OneTimeOfferScreen';
+import SignIntoYourAccountScreen from '@/screens/onboarding/SignIntoYourAccountScreen';
 import CreateAnAccountScreen from '@/screens/onboarding/CreateAnAccountScreen';
-import DashboardScreen from '@/screens/DashboardScreen';
+import DashboardScreen from '@/screens/dashboard/DashboardScreen';
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -70,6 +72,7 @@ export default function App() {
         <Stack.Screen name="StartYourThreeDayFreeTrial" component={StartYourThreeDayFreeTrialScreen} />
         <Stack.Screen name="WinExclusiveOffers" component={WinExclusiveOffersScreen} />
         <Stack.Screen name="OneTimeOffer" component={OneTimeOfferScreen} />
+        <Stack.Screen name="SignIntoYourAccount" component={SignIntoYourAccountScreen} />
         <Stack.Screen name="CreateAnAccount" component={CreateAnAccountScreen} />
         <Stack.Screen name="Dashboard" component={DashboardScreen} />
       </Stack.Navigator>

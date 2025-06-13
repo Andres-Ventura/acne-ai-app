@@ -138,7 +138,7 @@ const WinExclusiveOffersScreen: React.FC = () => {
     // short delay to allow user to see the prize, then navigate
     setTimeout(() => {
       (navigation as any).navigate('OneTimeOffer', { prize });
-    }, 2000);
+    }, 3000);
   };
 
   const handleContinue = () => {

@@ -28,7 +28,7 @@ const OnboardingScreen: React.FC = () => {
   };
 
   const handleSignIn = () => {
-    console.log('Sign In pressed');
+    navigation.navigate('SignIntoYourAccount' as never);
   };
 
   return (
